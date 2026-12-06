@@ -153,16 +153,50 @@ function syncNavbarHeightVar() {
    the photo change for a modern, professional feel.
    -------------------------------------------------------------------------- */
 const HERO_SLIDES = [
-  { image: 'asset/slider/01.png', prefix: 'Transforming Businesses with ', highlight: 'Next-Gen Software', suffix: ', Web & Mobile Engineering' },
-  { image: 'asset/slider/02.png', prefix: 'Engineering ', highlight: 'Enterprise ERP & POS', suffix: ' for Bangladesh' },
-  { image: 'asset/slider/03.png', prefix: 'Building ', highlight: 'High-Speed Websites', suffix: ' That Convert' },
-  { image: 'asset/slider/04.png', prefix: 'Delivering ', highlight: 'Android & iOS Apps', suffix: ' People Love to Use' },
-  { image: 'asset/slider/05.png', prefix: '36+ Engineers, ', highlight: '1,200+ Projects', suffix: ' Systems' },
-  { image: 'asset/slider/06.png', prefix: 'Your ', highlight: '24/7 Technology Partner', suffix: ' Since 2014' },
-  { image: 'asset/slider/07.png', prefix: 'Trusted ', highlight: 'BTTB Domain & Cloud Hosting', suffix: ' Delivered On Time' },
-  { image: 'asset/slider/08.png', prefix: 'Automating Workflows with ', highlight: 'Custom Software', suffix: ' Built for You' },
-  { image: 'asset/slider/15.png', prefix: 'Securing Businesses with  ', highlight: 'CCTV & Biometric Access', suffix: ' in Bangladesh' },
+  { image: 'asset/slider/01.jpg', prefix: 'Transforming Businesses with ', highlight: 'Next-Gen Software', suffix: ', Web & Mobile Engineering' },
+  { image: 'asset/slider/02.jpg', prefix: 'Engineering ', highlight: 'Enterprise ERP & POS', suffix: ' for Bangladesh' },
+  { image: 'asset/slider/03.jpg', prefix: 'Building ', highlight: 'High-Speed Websites', suffix: ' That Convert' },
+  { image: 'asset/slider/04.jpg', prefix: 'Delivering ', highlight: 'Android & iOS Apps', suffix: ' People Love to Use' },
+  { image: 'asset/slider/05.jpg', prefix: '36+ Engineers, ', highlight: '1,200+ Projects', suffix: ' Systems' },
+  { image: 'asset/slider/06.jpg', prefix: 'Your ', highlight: '24/7 Technology Partner', suffix: ' Since 2014' },
+  { image: 'asset/slider/07.jpg', prefix: 'Trusted ', highlight: 'BTTB Domain & Cloud Hosting', suffix: ' Delivered On Time' },
+  { image: 'asset/slider/08.jpg', prefix: 'Automating Workflows with ', highlight: 'Custom Software', suffix: ' Built for You' },
+  { image: 'asset/slider/09.jpg', prefix: 'Securing Businesses with  ', highlight: 'CCTV & Biometric Access', suffix: ' in Bangladesh' },
 ];
+
+
+
+// const HeroSlider = {
+//   current: 0,
+//   timer: null,
+
+//   init() {
+//     this.track = document.getElementById('heroSliderBg');
+//     if (!this.track) return;
+
+//     this.track.innerHTML = HERO_SLIDES
+//       .map(
+//         (slide, i) =>
+//           `<div class="hero-slider-slide${i === 0 ? ' active' : ''}" style="background-image:url('${esc(slide.image)}');"></div>`
+//       )
+//       .join('');
+
+//     this.slides = this.track.querySelectorAll('.hero-slider-slide');
+
+//     TypingHeadline.init(HERO_SLIDES[0]);
+
+//     if (this.slides.length > 1) {
+//       this.timer = setInterval(() => this.next(), 5000);
+//     }
+//   },
+
+//   next() {
+//     this.slides[this.current].classList.remove('active');
+//     this.current = (this.current + 1) % this.slides.length;
+//     this.slides[this.current].classList.add('active');
+//     TypingHeadline.type(HERO_SLIDES[this.current]);
+//   },
+// };
 
 const HeroSlider = {
   current: 0,
@@ -186,6 +220,32 @@ const HeroSlider = {
     if (this.slides.length > 1) {
       this.timer = setInterval(() => this.next(), 5000);
     }
+
+    this.initTiltParallax(); // ADD THIS LINE
+  },
+
+  initTiltParallax() {
+    const section = document.querySelector('.hero-gradient-bg');
+    if (!section || window.innerWidth < 992) return;
+
+    let raf = null;
+
+    section.addEventListener('mousemove', (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = x * 6;
+        const rotateX = y * -6;
+        this.track.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+        raf = null;
+      });
+    });
+
+    section.addEventListener('mouseleave', () => {
+      this.track.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0px)';
+    });
   },
 
   next() {
@@ -335,13 +395,13 @@ function renderProductsNavMenu() {
             <span class="mega-products-col-title">${esc(g.category)}</span>
             ${g.items.map((p) => `
               <a class="mega-products-item" href="${slugify(p.name)}.html">
-                <i class="bi ${esc(p.icon)}"></i>
+                <i class="${esc(p.icon)}"></i>
                 <span>${esc(p.name)}</span>
               </a>`).join('')}
           </div>`).join('')}
       </div>
       <div class="mega-products-footer">
-        <a href="products.html" class="mega-products-viewall">See All 40+ Products <i class="bi bi-arrow-right"></i></a>
+        <a href="products.html" class="mega-products-viewall">See All 40+ Products <i class="fa-solid fa-arrow-right"></i></a>
       </div>`;
   }
 
@@ -542,7 +602,7 @@ function initNewsletterForm() {
     const emailInput = document.getElementById('newsletterEmail');
     const btn = form.querySelector('button[type="submit"]');
     const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="bi bi-check-lg"></i>';
+    btn.innerHTML = '<i class="fa-solid fa-check"></i>';
     btn.disabled = true;
     setTimeout(() => {
       emailInput.value = '';
@@ -602,24 +662,24 @@ function renderServices() {
         .map(
           (feat) => `
               <li class="d-flex align-items-start gap-2 small text-dark">
-                <i class="bi bi-check-circle-fill text-primary mt-1"></i>
+                <i class="fa-solid fa-circle-check text-primary mt-1"></i>
                 <span>${esc(feat)}</span>
               </li>`
         )
         .join('')}
               ${service.features.length > 2 ? `<li class="d-flex align-items-start gap-2 small text-muted">
-                <i class="bi bi-plus-circle-fill text-primary mt-1"></i>
+                <i class="fa-solid fa-circle-plus text-primary mt-1"></i>
                 <span>+${service.features.length - 2} more features</span>
               </li>` : ''}
             </ul>
           </div>
           <div class="pt-3 border-top d-flex flex-column gap-2 mt-auto">
             <button type="button" class="btn btn-outline-primary w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" data-view-service="${esc(service.id)}">
-              <i class="bi bi-eye"></i>
+              <i class="fa-solid fa-eye"></i>
               <span>Read More</span>
             </button>
             <button type="button" class="btn btn-brand-primary w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" data-request-service="${esc(service.title)}">
-              <i class="bi bi-envelope-paper-fill"></i>
+              <i class="fa-solid fa-envelope-open-text"></i>
               <span>Request This Service</span>
             </button>
           </div>
@@ -761,7 +821,7 @@ const ReadySoftwareGallery = {
           <div class="rs-card-body p-4 d-flex flex-column flex-grow-1">
             <div>
               <h5 class="fw-bold font-heading text-dark mb-1 fs-5">${esc(product.name)}</h5>
-              <span class="text-muted extra-small d-block mb-2"><i class="bi bi-building me-1"></i> ${esc(product.targetUsers)}</span>
+              <span class="text-muted extra-small d-block mb-2"><i class="fa-solid fa-building me-1"></i> ${esc(product.targetUsers)}</span>
               <p class="text-muted small mb-3 leading-relaxed">${esc(product.shortDescription)}</p>
               <div class="d-flex flex-wrap gap-1 mb-4">
                 ${product.modules
@@ -776,11 +836,11 @@ const ReadySoftwareGallery = {
             </div>
             <div class="pt-3 border-top d-flex flex-column gap-2 mt-auto">
               <button type="button" class="btn btn-outline-primary w-100 rounded-3 fw-semibold small d-flex align-items-center justify-content-center gap-2" data-view-product="${esc(product.id)}">
-                <i class="bi bi-eye"></i>
+                <i class="fa-solid fa-eye"></i>
                 <span>View Modules & Features</span>
               </button>
               <button type="button" class="btn btn-brand-primary w-100 rounded-3 fw-semibold small d-flex align-items-center justify-content-center gap-2" data-demo-product="${esc(product.name)}" data-demo-product-id="${esc(product.id)}">
-                <i class="bi bi-calendar-event"></i>
+                <i class="fa-solid fa-calendar-days"></i>
                 <span>Request Live Demo</span>
               </button>
             </div>
@@ -833,7 +893,7 @@ function renderHomeReadySoftware() {
         <div class="rs-card-body p-4 d-flex flex-column flex-grow-1">
           <div>
             <h5 class="fw-bold font-heading text-dark mb-1 fs-5">${esc(product.name)}</h5>
-            <span class="text-muted extra-small d-block mb-2"><i class="bi bi-building me-1"></i> ${esc(product.targetUsers)}</span>
+            <span class="text-muted extra-small d-block mb-2"><i class="fa-solid fa-building me-1"></i> ${esc(product.targetUsers)}</span>
             <p class="text-muted small mb-3 leading-relaxed">${esc(product.shortDescription)}</p>
             <div class="d-flex flex-wrap gap-1 mb-4">
               ${product.modules
@@ -848,11 +908,11 @@ function renderHomeReadySoftware() {
           </div>
           <div class="pt-3 border-top d-flex flex-column gap-2 mt-auto">
             <button type="button" class="btn btn-outline-primary w-100 rounded-3 fw-semibold small d-flex align-items-center justify-content-center gap-2" data-view-product="${esc(product.id)}">
-              <i class="bi bi-eye"></i>
+              <i class="fa-solid fa-eye"></i>
               <span>View Modules & Features</span>
             </button>
             <button type="button" class="btn btn-brand-primary w-100 rounded-3 fw-semibold small d-flex align-items-center justify-content-center gap-2" data-demo-product="${esc(product.name)}" data-demo-product-id="${esc(product.id)}">
-              <i class="bi bi-calendar-event"></i>
+              <i class="fa-solid fa-calendar-days"></i>
               <span>Request Live Demo</span>
             </button>
           </div>
@@ -904,7 +964,7 @@ const ProductDetailModal = {
     if (!product || !this.el) return;
     this.el.dataset.currentProduct = product.name;
 
-    document.getElementById('productDetailIcon').className = `bi ${product.icon} fs-2`;
+    document.getElementById('productDetailIcon').className = `${product.icon} fs-2`;
     document.getElementById('productDetailCategory').textContent = product.category;
     document.getElementById('productDetailName').textContent = product.name;
     document.getElementById('productDetailTarget').textContent = product.targetUsers;
@@ -916,7 +976,7 @@ const ProductDetailModal = {
         (mod) => `
       <div class="col-12 col-md-6 col-lg-4">
         <div class="p-2 bg-light rounded-3 border d-flex align-items-center gap-2 small fw-semibold text-dark">
-          <i class="bi bi-check2-square text-primary"></i>
+          <i class="fa-solid fa-square-check text-primary"></i>
           <span>${esc(mod)}</span>
         </div>
       </div>`
@@ -927,7 +987,7 @@ const ProductDetailModal = {
       .map(
         (feat) => `
       <li class="list-group-item d-flex align-items-center gap-2 text-dark small py-2">
-        <i class="bi bi-patch-check-fill text-success fs-6"></i>
+        <i class="fa-solid fa-circle-check text-success fs-6"></i>
         <span>${esc(feat)}</span>
       </li>`
       )
@@ -970,7 +1030,7 @@ const ServiceDetailModal = {
     if (!service) return;
     this.el.dataset.currentService = service.title;
 
-    document.getElementById('serviceDetailIcon').className = `bi ${service.iconName} fs-2`;
+    document.getElementById('serviceDetailIcon').className = `${service.iconName} fs-2`;
     document.getElementById('serviceDetailBadge').textContent = service.badge || 'Service';
     document.getElementById('serviceDetailName').textContent = service.title;
     document.getElementById('serviceDetailDescription').textContent = service.fullDescription || service.description;
@@ -979,7 +1039,7 @@ const ServiceDetailModal = {
       .map(
         (feat) => `
       <li class="list-group-item d-flex align-items-center gap-2 text-dark small py-2">
-        <i class="bi bi-patch-check-fill text-success fs-6"></i>
+        <i class="fa-solid fa-circle-check text-success fs-6"></i>
         <span>${esc(feat)}</span>
       </li>`
       )
@@ -1072,7 +1132,7 @@ function renderIndustries() {
     <div class="col-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay="${idx * 40}">
       <div class="industry-card h-100 d-flex flex-column align-items-center justify-content-center text-center" style="--ind-accent:${esc(item.color)}">
         <div class="industry-icon mb-2" style="background:${esc(item.color)}22;color:${esc(item.color)};">
-          <i class="bi ${esc(item.icon)}"></i>
+          <i class="${esc(item.icon)}"></i>
         </div>
         <h6 class="industry-name fw-bold font-heading mb-0">${esc(item.name)}</h6>
       </div>
@@ -1115,16 +1175,16 @@ function renderBlogs() {
           </div>
           <div class="p-4 d-flex flex-column flex-grow-1">
             <div class="blog-card-meta d-flex align-items-center gap-2 mb-2">
-              <span class="text-muted extra-small"><i class="bi bi-calendar3 me-1"></i>${esc(post.date)}</span>
+              <span class="text-muted extra-small"><i class="fa-solid fa-calendar me-1"></i>${esc(post.date)}</span>
               <span class="blog-card-meta-dot"></span>
-              <span class="text-muted extra-small"><i class="bi bi-clock me-1"></i>${esc(post.readTime)}</span>
+              <span class="text-muted extra-small"><i class="fa-solid fa-clock me-1"></i>${esc(post.readTime)}</span>
             </div>
             <h5 class="fw-bold font-heading text-dark mb-2 fs-5 blog-card-title">${esc(post.title)}</h5>
             <p class="text-muted small leading-relaxed mb-3 flex-grow-1">${esc(post.excerpt)}</p>
             <div class="pt-3 border-top d-flex align-items-center justify-content-between mt-auto">
-              <span class="blog-card-author small text-dark fw-semibold"><i class="bi bi-person-circle me-1"></i>${esc(post.author)}</span>
+              <span class="blog-card-author small text-dark fw-semibold"><i class="fa-solid fa-circle-user me-1"></i>${esc(post.author)}</span>
               <span class="fw-semibold small text-primary d-flex align-items-center gap-1">
-                Read <i class="bi bi-arrow-right"></i>
+                Read <i class="fa-solid fa-arrow-right"></i>
               </span>
             </div>
           </div>
@@ -1157,9 +1217,9 @@ function renderTeam() {
           <span class="team-designation-pill">${esc(member.designation)}</span>
           <div class="team-social-row-v2">
             <a href="${esc(member.facebook)}" target="_blank" rel="noreferrer"
-              class="team-social-btn-v2" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              class="team-social-btn-v2" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="${esc(member.linkedin)}" target="_blank" rel="noreferrer"
-              class="team-social-btn-v2" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              class="team-social-btn-v2" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
           </div>
         </div>
       </div>
@@ -1201,10 +1261,10 @@ function renderClientsAndTestimonials() {
       (t) => `
       <div class="testimonial-slide flex-shrink-0 px-3" style="width:380px;">
         <div class="card card-modern h-100 p-4 border shadow-sm testimonial-card" style="min-height:280px;">
-          <i class="bi bi-quote testimonial-quote-mark" aria-hidden="true"></i>
+          <i class="fa-solid fa-quote-right testimonial-quote-mark" aria-hidden="true"></i>
           <div class="d-flex align-items-center justify-content-between mb-3">
             <div class="d-flex align-items-center gap-1 text-warning">
-              ${'<i class="bi bi-star-fill fs-6"></i>'.repeat(t.rating)}
+              ${'<i class="fa-solid fa-star fs-6"></i>'.repeat(t.rating)}
             </div>
           </div>
           <p class="text-muted small leading-relaxed mb-3 flex-grow-1 testimonial-text">${esc(t.text)}</p>
@@ -1239,7 +1299,7 @@ function renderCultureGallery() {
     (item) => `
     <div class="culture-slide flex-shrink-0 px-2">
       <div class="culture-card">
-        <span class="culture-icon-badge"><i class="bi bi-camera-fill"></i></span>
+        <span class="culture-icon-badge"><i class="fa-solid fa-camera"></i></span>
         <img src="${esc(item.image)}" alt="${esc(item.caption)}" loading="lazy">
         <span class="culture-caption">${esc(item.caption)}</span>
       </div>
@@ -1343,7 +1403,7 @@ function initDomainSearch() {
     submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span>Checking...</span>';
     setTimeout(() => {
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<i class="bi bi-lightning-charge-fill"></i><span>Check Domain</span>';
+      submitBtn.innerHTML = '<i class="fa-solid fa-bolt"></i><span>Check Domain</span>';
       showResult();
     }, 600);
   });

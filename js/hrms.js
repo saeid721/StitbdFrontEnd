@@ -5,61 +5,61 @@
    ========================================================================== */
 
 const HRMS_OBJECTIVES = [
-    { icon: 'bi-diagram-3-fill', title: 'Streamline HR Processes' },
-    { icon: 'bi-hourglass-split', title: 'Save Time & Resources' },
-    { icon: 'bi-patch-check-fill', title: 'Ensure Data Accuracy' },
-    { icon: 'bi-shield-lock-fill', title: 'Enhance Security & Compliance' },
-    { icon: 'bi-plug-fill', title: 'Enable Seamless Integration' },
-    { icon: 'bi-emoji-smile-fill', title: 'Improve Employee Experience' },
+    { icon: 'fa-solid fa-sitemap', title: 'Streamline HR Processes' },
+    { icon: 'fa-solid fa-hourglass-half', title: 'Save Time & Resources' },
+    { icon: 'fa-solid fa-circle-check', title: 'Ensure Data Accuracy' },
+    { icon: 'fa-solid fa-lock', title: 'Enhance Security & Compliance' },
+    { icon: 'fa-solid fa-plug', title: 'Enable Seamless Integration' },
+    { icon: 'fa-solid fa-face-smile', title: 'Improve Employee Experience' },
 ];
 
 const HRMS_FEATURES = [
-    { icon: 'bi-building-gear', title: 'Company & Branch Setup' },
-    { icon: 'bi-person-vcard-fill', title: 'Employee Information Management' },
-    { icon: 'bi-fingerprint', title: 'Attendance & Shift Management' },
-    { icon: 'bi-calendar2-check-fill', title: 'Leave & Holiday Management' },
-    { icon: 'bi-cash-stack', title: 'Payroll & Salary Processing' },
-    { icon: 'bi-piggy-bank-fill', title: 'Allowance & Deduction Management' },
-    { icon: 'bi-bank2', title: 'Loan Management' },
-    { icon: 'bi-award-fill', title: 'Performance Evaluation & KPI Tracking' },
-    { icon: 'bi-box-arrow-right', title: 'Resignation & Final Settlement' },
-    { icon: 'bi-safe2-fill', title: 'Provident Fund Management' },
-    { icon: 'bi-receipt-cutoff', title: 'Tax Calculation & Certificate' },
-    { icon: 'bi-key-fill', title: 'Role-Based Access & User Control' },
-    { icon: 'bi-bar-chart-line-fill', title: 'Real-Time HR & Payroll Reporting' },
+    { icon: 'fa-solid fa-gears', title: 'Company & Branch Setup' },
+    { icon: 'fa-solid fa-id-card', title: 'Employee Information Management' },
+    { icon: 'fa-solid fa-fingerprint', title: 'Attendance & Shift Management' },
+    { icon: 'fa-solid fa-calendar-check', title: 'Leave & Holiday Management' },
+    { icon: 'fa-solid fa-money-bills', title: 'Payroll & Salary Processing' },
+    { icon: 'fa-solid fa-piggy-bank', title: 'Allowance & Deduction Management' },
+    { icon: 'fa-solid fa-building-columns', title: 'Loan Management' },
+    { icon: 'fa-solid fa-award', title: 'Performance Evaluation & KPI Tracking' },
+    { icon: 'fa-solid fa-right-from-bracket', title: 'Resignation & Final Settlement' },
+    { icon: 'fa-solid fa-vault', title: 'Provident Fund Management' },
+    { icon: 'fa-solid fa-receipt', title: 'Tax Calculation & Certificate' },
+    { icon: 'fa-solid fa-key', title: 'Role-Based Access & User Control' },
+    { icon: 'fa-solid fa-chart-column', title: 'Real-Time HR & Payroll Reporting' },
 ];
 
 const HRMS_MODULES = [
     {
-        id: 'company-setup', title: 'Company Setup', icon: 'bi-building-gear',
+        id: 'company-setup', title: 'Company Setup', icon: 'fa-solid fa-gears',
         body: 'Manage your entire organizational structure — branches, departments, designations, work schedules and holidays — with flexible, role-based settings that mirror how your business is actually organized.',
     },
     {
-        id: 'employee-info', title: 'Employee Information', icon: 'bi-person-vcard-fill',
+        id: 'employee-info', title: 'Employee Information', icon: 'fa-solid fa-id-card',
         body: 'One record per employee: personal details, documents, job history and emergency contacts, kept searchable and audit-ready instead of scattered across spreadsheets.',
     },
     {
-        id: 'attendance', title: 'Attendance Management', icon: 'bi-fingerprint',
+        id: 'attendance', title: 'Attendance Management', icon: 'fa-solid fa-fingerprint',
         body: 'Biometric and mobile check-in sync straight into shift rosters, so late marks, overtime and absences are calculated automatically — no manual register required.',
     },
     {
-        id: 'leave', title: 'Leave Management', icon: 'bi-calendar2-check-fill',
+        id: 'leave', title: 'Leave Management', icon: 'fa-solid fa-calendar-check',
         body: 'Configurable leave policies, approval chains and balances that update in real time, visible to both employees and managers from the mobile app.',
     },
     {
-        id: 'payroll', title: 'Payroll & Salary', icon: 'bi-cash-stack',
+        id: 'payroll', title: 'Payroll & Salary', icon: 'fa-solid fa-money-bills',
         body: 'Automated salary runs that pull directly from attendance and leave data, with payslip generation and bank-ready disbursement files in a few clicks.',
     },
     {
-        id: 'allowance', title: 'Allowance & Deduction', icon: 'bi-piggy-bank-fill',
+        id: 'allowance', title: 'Allowance & Deduction', icon: 'fa-solid fa-piggy-bank',
         body: 'Set recurring or one-time allowances and deductions per employee or grade, and let every payroll cycle apply them consistently and transparently.',
     },
     {
-        id: 'loan', title: 'Loan Management', icon: 'bi-bank2',
+        id: 'loan', title: 'Loan Management', icon: 'fa-solid fa-building-columns',
         body: 'Track employee loan requests, approvals and installment schedules, with automatic deduction from monthly salary until the balance is cleared.',
     },
     {
-        id: 'reports', title: 'Performance & Reports', icon: 'bi-bar-chart-line-fill',
+        id: 'reports', title: 'Performance & Reports', icon: 'fa-solid fa-chart-column',
         body: 'KPI tracking, appraisal cycles and real-time HR & payroll dashboards give leadership a clear read on workforce cost and performance at any moment.',
     },
 ];
@@ -80,7 +80,7 @@ function renderHrmsObjectives() {
         (o) => `
     <div class="col-6">
       <div class="hrms-objective-card">
-        <div class="hrms-objective-icon"><i class="bi ${hrmsEsc(o.icon)}"></i></div>
+        <div class="hrms-objective-icon"><i class="${hrmsEsc(o.icon)}"></i></div>
         <span>${hrmsEsc(o.title)}</span>
       </div>
     </div>`
@@ -94,7 +94,7 @@ function renderHrmsFeatures() {
         (f, i) => `
     <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="${(i % 4) * 60}">
       <div class="hrms-feature-tile">
-        <div class="hrms-feature-tile-icon"><i class="bi ${hrmsEsc(f.icon)}"></i></div>
+        <div class="hrms-feature-tile-icon"><i class="${hrmsEsc(f.icon)}"></i></div>
         <span>${hrmsEsc(f.title)}</span>
       </div>
     </div>`
@@ -115,9 +115,9 @@ const HrmsModulesExplorer = {
         this.nav.innerHTML = HRMS_MODULES.map(
             (m) => `
       <button type="button" class="hrms-module-nav-item${m.id === this.active ? ' active' : ''}" data-module="${hrmsEsc(m.id)}" role="tab">
-        <i class="bi ${hrmsEsc(m.icon)}"></i>
+        <i class="${hrmsEsc(m.icon)}"></i>
         <span>${hrmsEsc(m.title)}</span>
-        <i class="bi bi-chevron-right hrms-module-nav-arrow"></i>
+        <i class="fa-solid fa-chevron-right hrms-module-nav-arrow"></i>
       </button>`
         ).join('');
 
@@ -142,11 +142,11 @@ const HrmsModulesExplorer = {
         const mod = HRMS_MODULES.find((m) => m.id === this.active) || HRMS_MODULES[0];
         this.panel.innerHTML = `
       <div class="hrms-module-panel-inner">
-        <div class="hrms-module-panel-icon"><i class="bi ${hrmsEsc(mod.icon)}"></i></div>
+        <div class="hrms-module-panel-icon"><i class="${hrmsEsc(mod.icon)}"></i></div>
         <h4 class="fw-bold text-dark mb-2">${hrmsEsc(mod.title)}</h4>
         <p class="text-muted mb-4">${hrmsEsc(mod.body)}</p>
         <button type="button" class="btn btn-brand-primary rounded-pill px-4 py-2 fw-bold" data-open-quote-modal="HR & Payroll Management Software">
-          Request This Module <i class="bi bi-arrow-right ms-1"></i>
+          Request This Module <i class="fa-solid fa-arrow-right ms-1"></i>
         </button>
       </div>`;
 

@@ -666,11 +666,11 @@ body {
   transform: rotate(180deg);
 }
 
-.mobile-accordion-item .bi-chevron-down {
+.mobile-accordion-item .fa-chevron-down {
   transition: transform 0.2s ease;
 }
 
-.mobile-accordion-item .mobile-accordion-toggle[aria-expanded="true"] .bi-chevron-down {
+.mobile-accordion-item .mobile-accordion-toggle[aria-expanded="true"] .fa-chevron-down {
   transform: rotate(180deg);
 }
 
@@ -745,6 +745,58 @@ body {
 .hero-slider-slide.active {
   opacity: 1;
   transform: scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   Hero Slider — 3D Parallax Tilt Depth Effect
+   -------------------------------------------------------------------------- */
+.hero-gradient-bg {
+  perspective: 1400px;
+}
+
+.hero-slider-bg {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.hero-slider-slide {
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.hero-slider-slide.active {
+  animation: heroSlide3DDrift 9s ease-in-out infinite;
+}
+
+@keyframes heroSlide3DDrift {
+  0% {
+    transform: scale(1) rotateX(0deg) rotateY(0deg) translateZ(0px);
+  }
+  50% {
+    transform: scale(1.035) rotateX(1.2deg) rotateY(-1.5deg) translateZ(18px);
+  }
+  100% {
+    transform: scale(1) rotateX(0deg) rotateY(0deg) translateZ(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider-slide.active {
+    animation: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hero-gradient-bg {
+    perspective: none;
+  }
+  .hero-slider-bg {
+    transform: none !important;
+  }
+  .hero-slider-slide.active {
+    animation: none;
+  }
 }
 
 @media (max-width: 991.98px) {

@@ -74,7 +74,7 @@ const ClientsPage = {
           </div>
           <div>
             <span class="vc-status ${client.status === 'Completed' ? 'status-completed' : 'status-ongoing'}">
-              <i class="bi ${client.status === 'Completed' ? 'bi-check-circle-fill' : 'bi-arrow-repeat'}"></i>
+              <i class="${client.status === 'Completed' ? 'fa-solid fa-circle-check' : 'fa-solid fa-rotate'}"></i>
               Status: ${esc(client.status)}
             </span>
           </div>
