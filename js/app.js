@@ -1260,6 +1260,18 @@ function renderTeamGroups() {
   const byId = Object.fromEntries(TEAM_MEMBERS.map((m) => [m.id, m]));
   const validLink = (u) => u && u !== '#';
 
+  // Always renders Facebook + LinkedIn + GitHub for every member.
+  // Real URL -> opens in new tab. '#' or missing -> icon shows but does nothing.
+  const socialLinks = (m) => [
+    { key: 'facebook', icon: 'fa-brands fa-facebook-f', label: 'Facebook', cls: 'fb' },
+    { key: 'linkedin', icon: 'fa-brands fa-linkedin-in', label: 'LinkedIn', cls: 'li' },
+    { key: 'github', icon: 'fa-brands fa-github', label: 'GitHub', cls: 'gh' },
+  ].map((s) => {
+    const url = m[s.key];
+    const live = validLink(url);
+    return `<a href="${live ? esc(url) : '#'}" ${live ? 'target="_blank" rel="noopener noreferrer"' : 'tabindex="-1" aria-disabled="true" onclick="return false;"'} class="team-social-btn-v2 team-social-btn-v2--${s.cls}${live ? '' : ' is-soon'}" aria-label="${esc(m.name)} on ${s.label}"><i class="${s.icon}"></i></a>`;
+  }).join('');
+
   const groups = TEAM_GROUPS
     .map((g) => ({ ...g, list: g.members.map((id) => byId[id]).filter(Boolean) }))
     .filter((g) => g.list.length);
@@ -1282,11 +1294,9 @@ function renderTeamGroups() {
         <div class="team-overlay-v2">
           <h3 class="team-name-v2 font-heading">${esc(m.name)}</h3>
           <span class="team-designation-pill">${esc(m.designation)}</span>
-          ${(validLink(m.facebook) || validLink(m.linkedin)) ? `
           <div class="team-social-row-v2">
-            ${validLink(m.facebook) ? `<a href="${esc(m.facebook)}" target="_blank" rel="noreferrer" class="team-social-btn-v2" aria-label="${esc(m.name)} on Facebook"><i class="fa-brands fa-facebook-f"></i></a>` : ''}
-            ${validLink(m.linkedin) ? `<a href="${esc(m.linkedin)}" target="_blank" rel="noreferrer" class="team-social-btn-v2" aria-label="${esc(m.name)} on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>` : ''}
-          </div>` : ''}
+            ${socialLinks(m)}
+          </div>
         </div>
       </article>
     </div>`;

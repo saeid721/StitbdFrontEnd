@@ -520,7 +520,7 @@ const BLOG_POSTS = [{
 ];
 
 const TEAM_MEMBERS = [
-    { id: 'shaokat-hossain', order: 1, name: 'Shaokat Hossain', designation: 'Founder & CEO', image: 'asset/team/Shaokat-Hossain.jpg', facebook: '#', linkedin: '#' },
+    { id: 'shaokat-hossain', order: 1, name: 'Shaokat Hossain', designation: 'Founder & CEO', image: 'asset/team/Shaokat-Hossain.jpg', facebook: 'https://facebook.com/username', linkedin: 'https://linkedin.com/in/username', github: 'https://github.com/username' },
     { id: 'haider-hossain', order: 2, name: 'Md. Haider Hossain', designation: 'Business Developer', image: 'asset/team/Haider-Hossain.jpg', facebook: '#', linkedin: '#' },
     { id: 'humayun-farid', order: 3, name: 'Md. Humayun Farid', designation: 'CTO & HR', image: 'asset/team/Humayun-Farid.jpg', facebook: '#', linkedin: '#' },
     { id: 'khondoker-eftakhar-jubayer', order: 4, name: 'Khondoker Eftakhar Jubayer', designation: 'Lead Software Architect', image: 'asset/team/Khondoker-Eftakhar-Jubayer.jpg', facebook: '#', linkedin: '#' },
