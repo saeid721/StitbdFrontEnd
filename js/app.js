@@ -3,16 +3,10 @@
    Depends on data.js being loaded first.
    ========================================================================== */
 
-/* Small escaping helper for text interpolated into HTML strings */
-function esc(str) {
-  const div = document.createElement('div');
-  div.textContent = String(str ?? '');
-  return div.innerHTML;
-}
 
 function waLink(message) {
-  const digits = COMPANY_INFO.whatsapp.replace(/[^0-9]/g, '');
-  return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+    const digits = COMPANY_INFO.whatsapp.replace(/[^0-9]/g, '');
+    return `https://wa.me/${digits}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 }
 
 /* --------------------------------------------------------------------------
@@ -20,7 +14,9 @@ function waLink(message) {
    -------------------------------------------------------------------------- */
 function fillCompanyInfo() {
   document.querySelectorAll('[data-since-year]').forEach((el) => (el.textContent = COMPANY_INFO.sinceYear));
-  document.querySelectorAll('[data-copyright-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
+  const currentYear = new Date().getFullYear();
+  document.querySelectorAll('[data-copyright-year]').forEach((el) => (el.textContent = currentYear));
+  document.querySelectorAll('[data-copyright-start]').forEach((el) => (el.textContent = COMPANY_INFO.sinceYear || 2014));
   document.querySelectorAll('[data-company-address]').forEach((el) => (el.textContent = COMPANY_INFO.address));
   document.querySelectorAll('[data-company-phone-primary]').forEach((el) => (el.textContent = COMPANY_INFO.phonePrimary));
   document.querySelectorAll('[data-company-phone-secondary]').forEach((el) => (el.textContent = COMPANY_INFO.phoneSecondary));
@@ -597,18 +593,36 @@ const QuoteModal = {
 function initNewsletterForm() {
   const form = document.getElementById('newsletterForm');
   if (!form) return;
+
+  const emailInput = document.getElementById('newsletterEmail');
+  const msg = document.getElementById('newsletterMsg');
+  const btn = form.querySelector('button[type="submit"]');
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const emailInput = document.getElementById('newsletterEmail');
-    const btn = form.querySelector('button[type="submit"]');
-    const originalText = btn.innerHTML;
-    btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+    if (!emailInput.value.trim()) return;
+
+    const originalHtml = btn.innerHTML;
     btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span><span>Subscribing...</span>';
+
     setTimeout(() => {
       emailInput.value = '';
-      btn.innerHTML = originalText;
-      btn.disabled = false;
-    }, 2000);
+      btn.innerHTML = '<i class="fa-solid fa-check"></i><span>Subscribed!</span>';
+      if (msg) {
+        msg.textContent = 'Thank you! You are now subscribed.';
+        msg.classList.add('show');
+      }
+
+      setTimeout(() => {
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+        if (msg) {
+          msg.classList.remove('show');
+          msg.textContent = '';
+        }
+      }, 3000);
+    }, 600);
   });
 }
 
@@ -644,54 +658,61 @@ function initContactForm() {
 function renderServices() {
   const grid = document.getElementById('servicesGrid');
   if (!grid) return; // section only exists on index.html
-  grid.innerHTML = SERVICES.map(
-    (service, index) => `
-    <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-delay="${index * 80}">
-      <div class="card card-modern card-hover-lift h-100 p-0 border overflow-hidden d-flex flex-column justify-content-between${service.badge === 'Core Specialty' ? ' svc-card-featured' : ''}">
-        <div class="svc-card-img-wrap position-relative">
-          <img src="${esc(service.image)}" alt="${esc(service.title)}" class="svc-card-img" loading="lazy">
-          ${service.badge ? `<span class="badge-gold svc-card-badge">${esc(service.badge)}</span>` : ''}
-        </div>
-        <div class="svc-card-body p-4 d-flex flex-column flex-grow-1">
-          <div>
-            <h4 class="fw-bold font-heading text-dark mb-2 fs-5">${esc(service.title)}</h4>
-            <p class="text-muted small mb-4 leading-relaxed">${esc(service.description)}</p>
-            <ul class="list-unstyled mb-4 gap-2 d-flex flex-column">
-              ${service.features
-        .slice(0, 2)
-        .map(
-          (feat) => `
-              <li class="d-flex align-items-start gap-2 small text-dark">
-                <i class="fa-solid fa-circle-check text-primary mt-1"></i>
-                <span>${esc(feat)}</span>
-              </li>`
-        )
-        .join('')}
-              ${service.features.length > 2 ? `<li class="d-flex align-items-start gap-2 small text-muted">
-                <i class="fa-solid fa-circle-plus text-primary mt-1"></i>
-                <span>+${service.features.length - 2} more features</span>
-              </li>` : ''}
-            </ul>
-          </div>
-          <div class="pt-3 border-top d-flex flex-column gap-2 mt-auto">
-            <button type="button" class="btn btn-outline-primary w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" data-view-service="${esc(service.id)}">
-              <i class="fa-solid fa-eye"></i>
-              <span>Read More</span>
-            </button>
-            <button type="button" class="btn btn-brand-primary w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2" data-request-service="${esc(service.title)}">
-              <i class="fa-solid fa-envelope-open-text"></i>
-              <span>Request This Service</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>`
-  ).join('');
 
-  grid.querySelectorAll('[data-view-service]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const service = SERVICES.find((s) => s.id === btn.getAttribute('data-view-service'));
-      ServiceDetailModal.open(service);
+  // One accent colour per card
+  const accents = ['#009fe3', '#6366f1', '#00a651', '#f59e0b', '#ed1c24'];
+
+  // Only these 5 services show on the home page (in this order)
+  const HOME_SERVICE_IDS = ['software-dev', 'web-dev', 'app-dev', 'domain-hosting', 'access-control'];
+  const homeServices = HOME_SERVICE_IDS
+    .map((id) => SERVICES.find((s) => s.id === id))
+    .filter(Boolean);
+
+  grid.innerHTML = homeServices.map((service, index) => {
+    const accent = accents[index % accents.length];
+    const featured = service.badge === 'Core Specialty';
+    const extra = service.features.length - 3;
+
+    return `
+    <div class="svc-item" data-aos="fade-up" data-aos-delay="${index * 80}">
+      <article class="svc-card${featured ? ' svc-card--featured' : ''}" style="--svc-accent:${accent}">
+
+        <div class="svc-media" data-open-service="${esc(service.id)}">
+          <img src="${esc(service.image)}" alt="${esc(service.title)}" loading="lazy">
+          ${service.badge ? `<span class="svc-badge${featured ? ' svc-badge--hot' : ''}">${esc(service.badge)}</span>` : ''}
+        </div>
+
+        <div class="svc-icon"><i class="${esc(service.iconName)}"></i></div>
+
+        <div class="svc-body">
+          <h3 class="svc-title font-heading">${esc(service.title)}</h3>
+          <p class="svc-desc">${esc(service.description)}</p>
+          <ul class="svc-feats">
+            ${service.features.slice(0, 3).map((feat) => `
+            <li><i class="fa-solid fa-check"></i><span>${esc(feat)}</span></li>`).join('')}
+            ${extra > 0 ? `<li class="svc-more"><i class="fa-solid fa-plus"></i><span>+${extra} more feature${extra > 1 ? 's' : ''}</span></li>` : ''}
+          </ul>
+        </div>
+
+        <div class="svc-actions">
+          <button type="button" class="btn" data-view-service="${esc(service.id)}">
+            <i class="fa-solid fa-eye"></i><span>Read More</span>
+          </button>
+          <button type="button" class="btn btn-brand-primary" data-request-service="${esc(service.title)}">
+            <i class="fa-solid fa-paper-plane"></i><span>Request Service</span>
+          </button>
+        </div>
+
+      </article>
+    </div>`;
+  }).join('');
+
+  // Read More button + clicking the card image both open the detail modal
+  grid.querySelectorAll('[data-view-service], [data-open-service]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.getAttribute('data-view-service') || el.getAttribute('data-open-service');
+      const service = SERVICES.find((s) => s.id === id);
+      if (service) ServiceDetailModal.open(service);
     });
   });
 
