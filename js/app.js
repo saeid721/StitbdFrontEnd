@@ -1251,6 +1251,77 @@ function renderTeam() {
 }
 
 /* --------------------------------------------------------------------------
+   Team Page — grouped sections (team.html)
+   -------------------------------------------------------------------------- */
+function renderTeamGroups() {
+  const wrap = document.getElementById('teamGroups');
+  if (!wrap) return;
+
+  const byId = Object.fromEntries(TEAM_MEMBERS.map((m) => [m.id, m]));
+  const validLink = (u) => u && u !== '#';
+
+  const groups = TEAM_GROUPS
+    .map((g) => ({ ...g, list: g.members.map((id) => byId[id]).filter(Boolean) }))
+    .filter((g) => g.list.length);
+
+  // Safety net: any member not placed in a group still shows up
+  const used = new Set(TEAM_GROUPS.flatMap((g) => g.members));
+  const rest = TEAM_MEMBERS.filter((m) => !used.has(m.id)).sort((a, b) => (a.order || 0) - (b.order || 0));
+  if (rest.length) {
+    groups.push({
+      id: 'more', title: 'More', accent: 'Team Members',
+      subtitle: 'The people who keep every project moving.',
+      icon: 'fa-solid fa-users', color: '#64748b', list: rest,
+    });
+  }
+
+  const memberCard = (m, idx) => `
+    <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="${(idx % 4) * 70}">
+      <article class="team-card-v2 h-100">
+        <img src="${esc(m.image)}" alt="${esc(m.name)} — ${esc(m.designation)}" class="team-photo-v2" loading="lazy">
+        <div class="team-overlay-v2">
+          <h3 class="team-name-v2 font-heading">${esc(m.name)}</h3>
+          <span class="team-designation-pill">${esc(m.designation)}</span>
+          ${(validLink(m.facebook) || validLink(m.linkedin)) ? `
+          <div class="team-social-row-v2">
+            ${validLink(m.facebook) ? `<a href="${esc(m.facebook)}" target="_blank" rel="noreferrer" class="team-social-btn-v2" aria-label="${esc(m.name)} on Facebook"><i class="fa-brands fa-facebook-f"></i></a>` : ''}
+            ${validLink(m.linkedin) ? `<a href="${esc(m.linkedin)}" target="_blank" rel="noreferrer" class="team-social-btn-v2" aria-label="${esc(m.name)} on LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>` : ''}
+          </div>` : ''}
+        </div>
+      </article>
+    </div>`;
+
+  // Jump chips
+  const nav = document.getElementById('teamJumpNav');
+  if (nav) {
+    nav.innerHTML = groups.map((g) => `
+      <a href="#team-${esc(g.id)}" class="team-jump-chip" style="--grp:${esc(g.color)}">
+        <i class="${esc(g.icon)}"></i><span>${esc(g.title)} ${esc(g.accent)}</span><b>${g.list.length}</b>
+      </a>`).join('');
+  }
+
+  // Sections
+  wrap.innerHTML = groups.map((g, gi) => `
+    <section id="team-${esc(g.id)}" class="team-group${gi % 2 ? ' team-group--alt' : ''}" style="--grp:${esc(g.color)}">
+      <div class="container">
+        <div class="team-group-head" data-aos="fade-up">
+          <span class="team-group-icon"><i class="${esc(g.icon)}"></i></span>
+          <div class="team-group-head-text">
+            <h2 class="team-group-title font-heading">${esc(g.title)} <span>${esc(g.accent)}</span></h2>
+            <p class="team-group-sub">${esc(g.subtitle)}</p>
+          </div>
+          <span class="team-group-count">${g.list.length} ${g.list.length > 1 ? 'Members' : 'Member'}</span>
+        </div>
+        <div class="row g-3 g-md-4 justify-content-center">
+          ${g.list.map(memberCard).join('')}
+        </div>
+      </div>
+    </section>`).join('');
+
+  if (window.AOS) window.AOS.refreshHard();
+}
+
+/* --------------------------------------------------------------------------
    Clients & Testimonials - Auto Sliding
    -------------------------------------------------------------------------- */
 function renderClientsAndTestimonials() {
@@ -1540,6 +1611,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderIndustries();
   renderBlogs();
   renderTeam();
+  renderTeamGroups();
   renderCultureGallery();
   renderClientsAndTestimonials();
   initPremiumAnimations();

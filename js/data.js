@@ -524,8 +524,8 @@ const TEAM_MEMBERS = [
     { id: 'haider-hossain', order: 2, name: 'Md. Haider Hossain', designation: 'Business Developer', image: 'asset/team/Haider-Hossain.jpg', facebook: '#', linkedin: '#' },
     { id: 'humayun-farid', order: 3, name: 'Md. Humayun Farid', designation: 'CTO', image: 'asset/team/Humayun-Farid.jpg', facebook: '#', linkedin: '#' },
     { id: 'khondoker-eftakhar-jubayer', order: 4, name: 'Khondoker Eftakhar Jubayer', designation: 'Lead Software Architect', image: 'asset/team/Khondoker-Eftakhar-Jubayer.jpg', facebook: '#', linkedin: '#' },
-    { id: 'asraf-mridha', order: 5, name: 'Asraf Mridha', designation: 'Senior DevOps Engineer', image: 'asset/team/Asraf-Mridha.jpg', facebook: '#', linkedin: '#' },
-    { id: 'sazal-abdullah', order: 6, name: 'Sazal Abdullah', designation: 'DevOps Engineer', image: 'asset/team/Sazal-Abdullah.jpg', facebook: '#', linkedin: '#' },
+    { id: 'asraf-mridha', order: 5, name: 'Asraf Mridha', designation: 'Web Application Developer', image: 'asset/team/Asraf-Mridha.jpg', facebook: '#', linkedin: '#' },
+    { id: 'sazal-abdullah', order: 6, name: 'Sazal Abdullah', designation: 'Web Application Developer', image: 'asset/team/Sazal-Abdullah.jpg', facebook: '#', linkedin: '#' },
     { id: 'pranta-das', order: 7, name: 'Pranta Das', designation: 'Jr. Web Application Developer', image: 'asset/team/Pranta-Das.jpg', facebook: '#', linkedin: '#' },
     { id: 'minhazul-islam-saeid', order: 8, name: 'Minhazul Islam Saeid', designation: 'Mobile Apps Developer (Flutter)', image: 'asset/team/Minhazul-Islam-Saeid.jpg', facebook: '#', linkedin: '#' },
     { id: 'nazrul-islam-patowary-rakib', order: 9, name: 'Nazrul Islam Patowary Rakib', designation: 'Senior Mobile Apps Developer', image: 'asset/team/Nazrul-Islam-Patowary-Rakib.jpg', facebook: '#', linkedin: '#' },
@@ -540,11 +540,69 @@ const TEAM_MEMBERS = [
     { id: 'masud-rana', order: 18, name: 'Masud Rana', designation: 'Jr. Node JS Developer', image: 'asset/team/Masud-Rana.jpg', facebook: '#', linkedin: '#' },
     { id: 'fokrul-islam-mehedi', order: 19, name: 'Fokrul Islam Mehedi', designation: 'Jr. Node JS Developer', image: 'asset/team/mehedi.jpg', facebook: '#', linkedin: '#' },
     { id: 'rashedul-islam', order: 20, name: 'Rashedul Islam', designation: 'DevOps Engineer', image: 'asset/team/Rashedul-Islam.jpg', facebook: '#', linkedin: '#' },
-    { id: 'ridoy-islam-nasim', order: 21, name: 'Ridoy Islam Nasim', designation: 'Software Engineer', image: 'asset/team/Ridoy-Islam-Nasim.jpg', facebook: '#', linkedin: '#' },
+    { id: 'ridoy-islam-nasim', order: 21, name: 'Ridoy Islam Nasim', designation: 'DevOps Engineer', image: 'asset/team/Ridoy-Islam-Nasim.jpg', facebook: '#', linkedin: '#' },
     { id: 'ricky-david-gomes', order: 22, name: 'Ricky David Gomes', designation: 'Marketing Executive', image: 'asset/team/Ricky-David-Gomes.jpg', facebook: '#', linkedin: '#' },
     { id: 'sharaf-uddin', order: 23, name: 'Sharaf Uddin', designation: 'Senior Marketing Executive', image: 'asset/team/Sharaf-Uddin.jpg', facebook: '#', linkedin: '#' },
     { id: 'rashed-khan', order: 24, name: 'Rashed Khan', designation: 'Marketing Executive', image: 'asset/team/Rashed-Khan.jpg', facebook: '#', linkedin: '#' },
 
+];
+
+
+/* Team page sections — add a member's id to a group to move them */
+const TEAM_GROUPS = [{
+        id: 'leadership',
+        title: 'Leadership',
+        accent: 'Team',
+        subtitle: "The experienced minds steering STITBD's engineering, design, and business strategy.",
+        icon: 'fa-solid fa-crown',
+        color: '#d97706',
+        members: ['shaokat-hossain', 'haider-hossain', 'humayun-farid', 'khondoker-eftakhar-jubayer'],
+    },
+    {
+        id: 'software',
+        title: 'Software & Web',
+        accent: 'Engineering',
+        subtitle: 'Developers building ERP, POS, web platforms and APIs that run real businesses.',
+        icon: 'fa-solid fa-code',
+        color: '#009fe3',
+        members: ['asraf-mridha', 'sazal-abdullah', 'pranta-das', 'apu-sardar', 'iftekher-rafti', 'masud-rana', 'fokrul-islam-mehedi', 'riaz'],
+    },
+    {
+        id: 'mobile',
+        title: 'Mobile App',
+        accent: 'Development',
+        subtitle: 'Flutter and native specialists shipping fast Android & iOS apps.',
+        icon: 'fa-solid fa-mobile-screen-button',
+        color: '#6366f1',
+        members: ['nazrul-islam-patowary-rakib', 'minhazul-islam-saeid', 'naymur-rahaman'],
+    },
+    {
+        id: 'devops',
+        title: 'DevOps &',
+        accent: 'Infrastructure',
+        subtitle: 'Keeping servers, deployments and uptime rock-solid, 24/7.',
+        icon: 'fa-solid fa-server',
+        color: '#00a651',
+        members: ['leaya-sultana', 'ridoy-islam-nasim', 'rashedul-islam'],
+    },
+    {
+        id: 'design-qa',
+        title: 'Design &',
+        accent: 'Quality Assurance',
+        subtitle: 'Creating clean interfaces and making sure every release works perfectly.',
+        icon: 'fa-solid fa-palette',
+        color: '#ec4899',
+        members: ['arpita-ghosh', 'shikhor-soyon', 'jannatun-naim-mitu'],
+    },
+    {
+        id: 'marketing',
+        title: 'Marketing &',
+        accent: 'Growth',
+        subtitle: 'Connecting STITBD solutions with the businesses that need them.',
+        icon: 'fa-solid fa-bullhorn',
+        color: '#ed1c24',
+        members: ['sharaf-uddin', 'ricky-david-gomes', 'rashed-khan'],
+    },
 ];
 
 const TESTIMONIALS = [{

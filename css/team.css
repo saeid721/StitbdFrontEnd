@@ -1,7 +1,9 @@
 /* ===== ABOUT-SPECIFIC STYLES ===== */
 
+
 /* Small helper used throughout about.html for soft section dividers /
    soft badge backgrounds. Defined here since it isn't in styles.css. */
+
 .border-soft {
     border-color: var(--border-color, #e2e8f0) !important;
 }
@@ -222,9 +224,11 @@
     margin-top: 0.1rem;
 }
 
+
 /* --------------------------------------------------------------------------
    CTA Banner
    -------------------------------------------------------------------------- */
+
 .cta-banner {
     background: linear-gradient(135deg, #0a2540 0%, #0f52ba 60%, #1e3a8a 100%);
     position: relative;
@@ -249,14 +253,15 @@
     z-index: 1;
 }
 
+
 /* --------------------------------------------------------------------------
    Responsive — mobile / tablet
    -------------------------------------------------------------------------- */
+
 @media (max-width: 991.98px) {
     #about .row.g-5 {
         --bs-gutter-y: 2rem;
     }
-
     .about-image-wrap {
         margin-top: 0.75rem;
     }
@@ -266,40 +271,31 @@
     .about-hero {
         padding: 2.5rem 0 2rem;
     }
-
     .about-hero .d-flex.gap-4 {
         gap: 1rem !important;
     }
-
     .about-hero .fs-3 {
         font-size: 1.4rem !important;
     }
-
     .mission-card {
         padding: 1.5rem 1rem;
     }
-
     .stat-mini .number {
         font-size: 1.4rem;
     }
-
     .team-card .info h5 {
         font-size: 0.95rem;
     }
-
     .value-badge {
         font-size: 0.78rem;
         padding: 0.3rem 0.9rem;
     }
-
     .diff-card {
         padding: 1.2rem 1rem;
     }
-
     .cta-banner {
         padding: 1.75rem !important;
     }
-
     .cta-banner h3 {
         font-size: 1.25rem;
     }
@@ -309,20 +305,302 @@
     .about-hero h1 {
         font-size: 1.6rem;
     }
-
     .about-hero .fs-3 {
         font-size: 1.15rem !important;
     }
-
     .stat-mini .number {
         font-size: 1.2rem;
     }
-
     .stat-mini .label {
         font-size: 0.7rem;
     }
-
     .cta-banner h3 {
         font-size: 1.1rem;
+    }
+}
+
+
+/* ==========================================================================
+   TEAM PAGE — hero fix, jump chips, grouped sections
+   ========================================================================== */
+
+
+/* Hero: clear the fixed navbar so the icon/badge are not hidden */
+
+.page-hero.page-hero--team {
+    padding-top: calc(var(--navbar-height, 84px) + 2.5rem);
+}
+
+@media (max-width: 767.98px) {
+    .page-hero.page-hero--team {
+        padding-top: calc(var(--navbar-height, 64px) + 1.5rem);
+        padding-bottom: 1.9rem;
+    }
+}
+
+
+/* ---- Jump chips ---- */
+
+.team-jump {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.9rem 0;
+}
+
+.team-jump-track {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    padding: 2px;
+    justify-content: flex-start;
+    justify-content: safe center;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.team-jump-track::-webkit-scrollbar {
+    display: none;
+}
+
+.team-jump-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem 0.45rem 0.95rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--dark);
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    transition: all 0.25s ease;
+}
+
+.team-jump-chip i {
+    color: var(--grp);
+    transition: color 0.25s ease;
+}
+
+.team-jump-chip b {
+    min-width: 24px;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.7rem;
+    text-align: center;
+    color: var(--grp);
+    background: color-mix(in srgb, var(--grp) 12%, #fff);
+    border-radius: 20px;
+    transition: all 0.25s ease;
+}
+
+.team-jump-chip:hover,
+.team-jump-chip:focus-visible {
+    color: #fff;
+    background: var(--grp);
+    border-color: var(--grp);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -10px var(--grp);
+}
+
+.team-jump-chip:hover i {
+    color: #fff;
+}
+
+.team-jump-chip:hover b {
+    color: var(--grp);
+    background: #fff;
+}
+
+
+/* ---- Group section ---- */
+
+.team-group {
+    --grp: var(--primary);
+    padding: 3.5rem 0 3.75rem;
+    background: #ffffff;
+    scroll-margin-top: calc(var(--navbar-height, 84px) + 8px);
+}
+
+.team-group--alt {
+    background: var(--body-bg);
+}
+
+.team-group+.team-group {
+    border-top: 1px solid var(--border-color);
+}
+
+.team-group-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 2px solid color-mix(in srgb, var(--grp) 20%, transparent);
+}
+
+.team-group-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    font-size: 1.35rem;
+    color: #fff;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--grp), color-mix(in srgb, var(--grp) 65%, #000));
+    box-shadow: 0 12px 22px -10px var(--grp);
+}
+
+.team-group-head-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.team-group-title {
+    margin: 0 0 0.2rem;
+    font-size: clamp(1.3rem, 3.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.team-group-title span {
+    color: var(--grp);
+}
+
+.team-group-sub {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.team-group-count {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--grp);
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--grp) 10%, #fff);
+    border: 1px solid color-mix(in srgb, var(--grp) 28%, transparent);
+    border-radius: 30px;
+}
+
+
+/* ---- Member card (overrides styles.css for the team page) ---- */
+
+.team-group .team-card-v2 {
+    aspect-ratio: 3 / 3.7;
+    border-radius: 18px;
+    border-bottom: 3px solid var(--grp);
+}
+
+.team-group .team-card-v2::after {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 38%, rgba(15, 23, 42, 0.68) 68%, rgba(15, 23, 42, 0.97) 100%);
+}
+
+.team-group .team-card-v2:hover {
+    box-shadow: 0 26px 48px -16px color-mix(in srgb, var(--grp) 60%, transparent);
+}
+
+.team-group .team-name-v2 {
+    font-size: 1.05rem;
+    line-height: 1.25;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.team-group .team-designation-pill {
+    max-width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+    white-space: normal;
+    background: var(--grp);
+    border: 0;
+}
+
+.team-group .team-social-row-v2 {
+    margin-top: 0.1rem;
+}
+
+
+/* ---- Tablet ---- */
+
+@media (max-width: 991.98px) {
+    .team-group {
+        padding: 2.75rem 0 3rem;
+    }
+}
+
+
+/* ---- Mobile ---- */
+
+@media (max-width: 767.98px) {
+    .team-jump {
+        padding: 0.7rem 0;
+    }
+    .team-jump-chip {
+        font-size: 0.76rem;
+        padding: 0.38rem 0.5rem 0.38rem 0.8rem;
+    }
+    .team-group {
+        padding: 2.25rem 0 2.5rem;
+    }
+    .team-group-head {
+        gap: 0.75rem;
+        margin-bottom: 1.4rem;
+        padding-bottom: 0.9rem;
+    }
+    .team-group-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.05rem;
+        border-radius: 12px;
+    }
+    .team-group-sub {
+        font-size: 0.78rem;
+    }
+    .team-group-count {
+        display: none;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .team-group .team-card-v2 {
+        aspect-ratio: 3 / 4;
+        border-radius: 14px;
+    }
+    .team-group .team-overlay-v2 {
+        padding: 0.6rem 0.5rem 0.75rem;
+    }
+    .team-group .team-name-v2 {
+        font-size: 0.82rem;
+    }
+    .team-group .team-designation-pill {
+        font-size: 0.5rem;
+        padding: 0.24rem 0.5rem;
+        letter-spacing: 0.04em;
+    }
+    .team-group .team-social-btn-v2 {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+}
+
+
+/* Touch devices: no sticky hover lift */
+
+@media (hover: none) {
+    .team-group .team-card-v2:hover {
+        transform: none;
+    }
+    .team-group .team-card-v2:hover .team-photo-v2 {
+        transform: none;
     }
 }

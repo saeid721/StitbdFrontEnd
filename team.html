@@ -253,20 +253,15 @@
         </section>
 
         <!-- =====================================================
-         LEADERSHIP TEAM
+         TEAM — JUMP NAV + GROUPED SECTIONS (rendered by renderTeamGroups)
     ====================================================== -->
-        <section id="leadership-team" class="py-5 py-lg-6 bg-white position-relative border-bottom">
+        <nav class="team-jump" aria-label="Team sections">
             <div class="container">
-                <div class="text-center mx-auto mb-4" data-aos="fade-up">
-                    <span class="badge-primary-soft mb-2 d-inline-block"><i class="fa-solid fa-users me-1"></i> Meet The
-                        Leaders</span>
-                    <h2 class="fw-extrabold font-heading display-6 mb-2 section-title-oneline">Leadership <span class="text-primary">Team</span></h2>
-                    <p class="text-muted fs-6">The experienced minds steering STITBD's engineering, design, and business strategy.
-                    </p>
-                </div>
-                <div id="teamGrid" class="row g-4"></div>
+                <div id="teamJumpNav" class="team-jump-track"></div>
             </div>
-        </section>
+        </nav>
+
+        <div id="teamGroups"></div>
 
     </main>
 
