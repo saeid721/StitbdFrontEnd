@@ -1291,15 +1291,6 @@ function renderTeamGroups() {
       </article>
     </div>`;
 
-  // Jump chips
-  const nav = document.getElementById('teamJumpNav');
-  if (nav) {
-    nav.innerHTML = groups.map((g) => `
-      <a href="#team-${esc(g.id)}" class="team-jump-chip" style="--grp:${esc(g.color)}">
-        <i class="${esc(g.icon)}"></i><span>${esc(g.title)} ${esc(g.accent)}</span><b>${g.list.length}</b>
-      </a>`).join('');
-  }
-
   // Sections
   wrap.innerHTML = groups.map((g, gi) => `
     <section id="team-${esc(g.id)}" class="team-group${gi % 2 ? ' team-group--alt' : ''}" style="--grp:${esc(g.color)}">

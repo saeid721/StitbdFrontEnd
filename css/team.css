@@ -339,81 +339,6 @@
 }
 
 
-/* ---- Jump chips ---- */
-
-.team-jump {
-    background: #ffffff;
-    border-bottom: 1px solid var(--border-color);
-    padding: 0.9rem 0;
-}
-
-.team-jump-track {
-    display: flex;
-    gap: 0.6rem;
-    overflow-x: auto;
-    padding: 2px;
-    justify-content: flex-start;
-    justify-content: safe center;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-}
-
-.team-jump-track::-webkit-scrollbar {
-    display: none;
-}
-
-.team-jump-chip {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.45rem 0.6rem 0.45rem 0.95rem;
-    font-size: 0.82rem;
-    font-weight: 600;
-    white-space: nowrap;
-    color: var(--dark);
-    text-decoration: none;
-    background: #fff;
-    border: 1px solid var(--border-color);
-    border-radius: 30px;
-    transition: all 0.25s ease;
-}
-
-.team-jump-chip i {
-    color: var(--grp);
-    transition: color 0.25s ease;
-}
-
-.team-jump-chip b {
-    min-width: 24px;
-    padding: 0.1rem 0.45rem;
-    font-size: 0.7rem;
-    text-align: center;
-    color: var(--grp);
-    background: color-mix(in srgb, var(--grp) 12%, #fff);
-    border-radius: 20px;
-    transition: all 0.25s ease;
-}
-
-.team-jump-chip:hover,
-.team-jump-chip:focus-visible {
-    color: #fff;
-    background: var(--grp);
-    border-color: var(--grp);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px -10px var(--grp);
-}
-
-.team-jump-chip:hover i {
-    color: #fff;
-}
-
-.team-jump-chip:hover b {
-    color: var(--grp);
-    background: #fff;
-}
-
-
 /* ---- Group section ---- */
 
 .team-group {
@@ -541,13 +466,6 @@
 /* ---- Mobile ---- */
 
 @media (max-width: 767.98px) {
-    .team-jump {
-        padding: 0.7rem 0;
-    }
-    .team-jump-chip {
-        font-size: 0.76rem;
-        padding: 0.38rem 0.5rem 0.38rem 0.8rem;
-    }
     .team-group {
         padding: 2.25rem 0 2.5rem;
     }
@@ -603,4 +521,15 @@
     .team-group .team-card-v2:hover .team-photo-v2 {
         transform: none;
     }
+}
+
+
+/* Hero heading: was inheriting dark colour from global h1 style */
+
+.page-hero.page-hero--team h1 {
+    color: #ffffff;
+}
+
+.page-hero.page-hero--team h1 .accent {
+    color: var(--hero-accent, #22d3ee);
 }
