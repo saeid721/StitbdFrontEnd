@@ -60,93 +60,82 @@
 </head>
 
 <body>
-
-    <div id="pagePreloader">
-        <div class="preloader-ring"></div>
-    </div>
-    <noscript>
-        <style>
-            body {
-                opacity: 1 !important
-            }
-
-            #pagePreloader {
-                display: none !important
-            }
-        </style>
-    </noscript>
-
-    <!-- =====================================================
-     NAVBAR (identical to the rest of the site — controlled by styles.css)
-     ====================================================== -->
+    <!-- ======== NAVBAR ========== -->
     <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-glass-navbar">
         <div class="container py-1">
+            <!-- Brand -->
             <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
                 <img src="asset/logo.png" alt="STITBD Logo" style="height:55px;width:auto;object-fit:contain;">
             </a>
 
+            <!-- Toggler for mobile (always visible on smaller screens) -->
             <button class="navbar-toggler navbar-toggler-modern border-0 p-2 text-primary focus-ring-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuNav" aria-controls="mobileMenuNav" aria-expanded="false" aria-label="Toggle navigation">
-                <i class="fa-solid fa-bars fs-1"></i>
-            </button>
+      <i class="fa-solid fa-bars fs-1"></i> </button>
 
+            <!-- Desktop menu: visible only on lg screens (≥1200px) -->
             <div class="collapse navbar-collapse d-lg-flex" id="navbarNav">
                 <ul class="navbar-nav ms-auto mb-2 mb-xxl-0 align-items-xxl-center gap-1 gap-xxl-1 font-medium">
                     <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="index.html"><i
-                                class="fa-solid fa-house me-1 text-primary"></i> Home</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="about.html">About Us</a>
+              class="fa-solid fa-house me-1 text-primary"></i> Home</a></li>
+
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="about.html">About
+            Us</a></li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link text-dark fw-semibold px-2 dropdown-toggle" href="products.html" role="button" aria-expanded="false">Products <i class="fa-solid fa-chevron-down dropdown-caret-icon"
+              data-dropdown-caret></i></a>
+                        <div class="dropdown-menu shadow-lg border-0 rounded-4 p-0 dropdown-mega-products" id="productsDropdownMenu">
+                        </div>
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link text-dark fw-semibold px-2 dropdown-toggle" href="products.html" role="button" aria-expanded="false">Products <i
-                                class="fa-solid fa-chevron-down dropdown-caret-icon" data-dropdown-caret></i></a>
-                        <div class="dropdown-menu shadow-lg border-0 rounded-4 p-0 dropdown-mega-products" id="productsDropdownMenu"></div>
-                    </li>
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link text-dark fw-semibold px-2 dropdown-toggle" href="services.html" role="button" aria-expanded="false">Services <i
-                                class="fa-solid fa-chevron-down dropdown-caret-icon" data-dropdown-caret></i></a>
+                        <a class="nav-link text-dark fw-semibold px-2 dropdown-toggle" href="services.html" role="button" aria-expanded="false">Services <i class="fa-solid fa-chevron-down dropdown-caret-icon"
+              data-dropdown-caret></i></a>
                         <ul class="dropdown-menu shadow-lg border-0 rounded-3 p-2">
                             <li><a class="dropdown-item rounded-2" href="software-development.html">Software
-                                    Development</a></li>
-                            <li><a class="dropdown-item rounded-2" href="web-development.html">Website Design &
-                                    Development</a></li>
-                            <li><a class="dropdown-item rounded-2" href="ecommerce-development.html">e-Commerce
-                                    Development</a></li>
-                            <li><a class="dropdown-item rounded-2" href="domain-hosting.html">Domain Registration &
-                                    Hosting</a></li>
-                            <li><a class="dropdown-item rounded-2" href="mobile-app-development.html">Android & iOS App
-                                    Development</a></li>
-                            <li><a class="dropdown-item rounded-2" href="cctv.html">CCTV Camera</a></li>
+                Development</a></li>
+                            <li><a class="dropdown-item rounded-2" href="web-development.html">Website Design
+                & Development</a></li>
+                            <li><a class="dropdown-item rounded-2" href="mobile-app-development.html">Android & iOS
+                App Development</a></li>
+                            <li><a class="dropdown-item rounded-2" href="domain-hosting.html">Domain
+                Registration & Hosting</a></li>
+                            <li><a class="dropdown-item rounded-2" href="cctv.html">CCTV
+                Camera Services</a></li>
                             <li><a class="dropdown-item rounded-2" href="access-control.html">Access Control
-                                    Services</a></li>
-                            <li><a class="dropdown-item rounded-2" href="digital-marketing.html">Digital Marketing</a>
-                            </li>
+                Services</a></li>
+                            <li><a class="dropdown-item rounded-2" href="digital-marketing.html">Digital
+                Marketing</a></li>
                             <li><a class="dropdown-item rounded-2" href="email-sms-marketing.html">Email and SMS
-                                    Marketing</a></li>
+                Marketing</a></li>
                         </ul>
                     </li>
 
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="team.html">Our Team</a>
-                    </li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="clients.html">Our
-                            Clients</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="contact.html">Contact</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="team.html">Our
+            Team</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="clients.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="career.html">Careers</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="blogs.html">Blog</a></li>
+
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold px-2" href="contact.html">Contact</a></li>
                 </ul>
 
                 <div class="ms-xxl-3 d-flex align-items-center gap-2">
                     <a href="#" target="_blank" rel="noreferrer" data-wa-link class="btn-nav-whatsapp">
                         <i class="fa-brands fa-whatsapp"></i> 24/7 Chat
                     </a>
-                    <button type="button" class="btn btn-brand-primary rounded-pill px-4 py-2 d-flex align-items-center gap-2" data-open-quote-modal="HR & Payroll Management Software">
-                        <i class="fa-solid fa-calculator"></i>
-                        <span>Get Free Quote</span>
-                    </button>
+                    <button type="button" class="btn btn-brand-primary rounded-pill px-4 py-2 d-flex align-items-center gap-2" data-open-quote-modal="">
+          <i class="fa-solid fa-calculator"></i>
+          <span>Get Free Quote</span>
+        </button>
                 </div>
             </div>
+
+        </div>
     </nav>
 
-    <!-- Offcanvas Drawer for Mobile -->
+    <!-- Offcanvas Drawer for Mobile (always visible, but toggled by the button) -->
     <div class="offcanvas offcanvas-end rounded-start-4" tabindex="-1" id="mobileMenuNav" aria-labelledby="mobileMenuNavLabel">
         <div class="offcanvas-header border-bottom">
             <div class="offcanvas-title d-flex align-items-center gap-2" id="mobileMenuNavLabel">
@@ -157,15 +146,17 @@
         <div class="offcanvas-body d-flex flex-column justify-content-between">
             <ul class="navbar-nav gap-1">
                 <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="index.html"><i class="fa-solid fa-house me-2 text-primary"></i> Home</a></li>
+
                 <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="about.html"><i class="fa-solid fa-users me-2 text-primary"></i> About Us</a></li>
+
 
                 <li class="nav-item mobile-accordion-item">
                     <div class="d-flex align-items-center justify-content-between">
-                        <a class="nav-link fs-5 fw-semibold text-dark flex-grow-1" href="products.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-table-cells-large me-2 text-primary"></i>
-                            Products</a>
+                        <a class="nav-link fs-5 fw-semibold text-dark flex-grow-1" href="products.html" data-bs-dismiss="offcanvas"><i
+              class="fa-solid fa-table-cells-large me-2 text-primary"></i> Products</a>
                         <button type="button" class="mobile-accordion-toggle" data-bs-toggle="collapse" data-bs-target="#mobProducts" aria-expanded="false" aria-controls="mobProducts" aria-label="Toggle Products submenu">
-                            <i class="fa-solid fa-chevron-down small"></i>
-                        </button>
+            <i class="fa-solid fa-chevron-down small"></i>
+          </button>
                     </div>
                     <div class="collapse ps-4" id="mobProducts">
                         <ul class="list-unstyled d-flex flex-column gap-2 py-2" id="mobProductsMenu"></ul>
@@ -174,36 +165,51 @@
 
                 <li class="nav-item mobile-accordion-item">
                     <div class="d-flex align-items-center justify-content-between">
-                        <a class="nav-link fs-5 fw-semibold text-dark flex-grow-1" href="services.html" data-bs-dismiss="offcanvas"><i class="fa-solid fa-layer-group me-2 text-primary"></i> Services</a>
+                        <a class="nav-link fs-5 fw-semibold text-dark flex-grow-1" href="services.html" data-bs-dismiss="offcanvas"><i
+              class="fa-solid fa-layer-group me-2 text-primary"></i> Services</a>
                         <button type="button" class="mobile-accordion-toggle" data-bs-toggle="collapse" data-bs-target="#mobServices" aria-expanded="false" aria-controls="mobServices" aria-label="Toggle Services submenu">
-                            <i class="fa-solid fa-chevron-down small"></i>
-                        </button>
+            <i class="fa-solid fa-chevron-down small"></i>
+          </button>
                     </div>
                     <div class="collapse ps-4" id="mobServices">
                         <ul class="list-unstyled d-flex flex-column gap-2 py-2">
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="software-development.html">Software Development</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="web-development.html">Website Design & Development</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="ecommerce-development.html">e-Commerce Development</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="domain-hosting.html">Domain Registration & Hosting</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="mobile-app-development.html">Android & iOS App Development</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="cctv.html">CCTV Camera</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="access-control.html">Access Control Services</a></li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="software-development.html">Software Development</a>
+                            </li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="web-development.html">Website Design &
+                Development</a></li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="mobile-app-development.html">Android & iOS App
+                Development</a></li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="domain-hosting.html">Domain
+                Registration &
+                Hosting</a></li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="cctv.html">CCTV Camera Services</a>
+                            </li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="access-control.html">Access
+                Control
+                Services</a></li>
                             <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="digital-marketing.html">Digital Marketing</a></li>
-                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="email-sms-marketing.html">Email and SMS Marketing</a></li>
+                            <li data-bs-dismiss="offcanvas"><a class="text-dark text-decoration-none" href="email-sms-marketing.html">Email and SMS
+                Marketing</a></li>
                         </ul>
                     </div>
                 </li>
 
                 <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="team.html"><i class="fa-solid fa-users me-2 text-primary"></i> Our Team</a></li>
-                <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="clients.html"><i class="fa-solid fa-users me-2 text-primary"></i> Clients</a></li>
+
+                <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="clients.html"><i class="fa-solid fa-users me-2 text-primary"></i> Portfolio</a></li>
+
+                <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="careers.html"><i class="fa-solid fa-briefcase me-2 text-primary"></i> Careers</a></li>
+
+                <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="blogs.html"><i class="fa-solid fa-users me-2 text-primary"></i> Blog</a></li>
+
                 <li class="nav-item" data-bs-dismiss="offcanvas"><a class="nav-link fs-5 fw-semibold text-dark" href="contact.html"><i class="fa-solid fa-envelope me-2 text-primary"></i> Contact</a></li>
             </ul>
 
             <div class="mt-4 pt-3 border-top">
-                <button type="button" class="btn btn-brand-primary w-100 py-3 mb-2 rounded-3 d-flex align-items-center justify-content-center gap-2" data-bs-dismiss="offcanvas" data-open-quote-modal="HR & Payroll Management Software">
-                    <i class="fa-solid fa-calculator fs-5"></i>
-                    <span>Get Free Project Quote</span>
-                </button>
+                <button type="button" class="btn btn-brand-primary w-100 py-3 mb-2 rounded-3 d-flex align-items-center justify-content-center gap-2" data-bs-dismiss="offcanvas" data-open-quote-modal="">
+        <i class="fa-solid fa-calculator fs-5"></i>
+        <span>Get Free Project Quote</span>
+      </button>
                 <a href="#" target="_blank" rel="noreferrer" data-wa-link class="btn btn-outline-success w-100 py-2 rounded-3 d-flex align-items-center justify-content-center gap-2 fw-semibold">
                     <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp (24/7)
                 </a>
@@ -211,7 +217,7 @@
         </div>
     </div>
 
-    <main class="flex-grow-1">
+    <main class="flex-grow-1" id="main-content">
 
         <!-- =====================================================
              1. PRODUCT HERO — parallax layers, brand gradient
