@@ -324,7 +324,7 @@ const COMPANY_STATS = [{
     {
         id: 'employees',
         label: 'Expert Team Members',
-        value: '36+',
+        value: '24+',
         icon: 'fa-solid fa-users',
         description: 'Skilled software engineers, UI/UX designers, and network specialists.'
     },
