@@ -538,7 +538,7 @@ const TEAM_MEMBERS = [
     { id: 'shikhor-soyon', order: 16, name: 'Shikhor Soyon', designation: 'Graphic Designer', image: 'asset/team/Shikhor-Soyon.jpg', facebook: '#', linkedin: '#' },
     { id: 'apu-sardar', order: 17, name: 'Apu Sardar', designation: 'Web Application Developer', image: 'asset/team/Apu-Sardar.jpg', facebook: '#', linkedin: '#' },
     { id: 'masud-rana', order: 18, name: 'Masud Rana', designation: 'Jr. Node JS Developer', image: 'asset/team/Masud-Rana.jpg', facebook: '#', linkedin: '#' },
-    { id: 'fokrul-islam-mehedi', order: 19, name: 'Fokrul Islam Mehedi', designation: 'Jr. Node JS Developer', image: 'asset/team/FOKRUL-ISLAM-MEHEDI.jpg', facebook: '#', linkedin: '#' },
+    { id: 'fokrul-islam-mehedi', order: 19, name: 'Fokrul Islam Mehedi', designation: 'Jr. Node JS Developer', image: 'asset/team/mehedi.jpg', facebook: '#', linkedin: '#' },
     { id: 'rashedul-islam', order: 20, name: 'Rashedul Islam', designation: 'DevOps Engineer', image: 'asset/team/Rashedul-Islam.jpg', facebook: '#', linkedin: '#' },
     { id: 'ridoy-islam-nasim', order: 21, name: 'Ridoy Islam Nasim', designation: 'Software Engineer', image: 'asset/team/Ridoy-Islam-Nasim.jpg', facebook: '#', linkedin: '#' },
     { id: 'ricky-david-gomes', order: 22, name: 'Ricky David Gomes', designation: 'Marketing Executive', image: 'asset/team/Ricky-David-Gomes.jpg', facebook: '#', linkedin: '#' },
