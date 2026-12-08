@@ -6,176 +6,176 @@
    - Lead capture -> WhatsApp / email hand-off
    Load AFTER js/data.js and js/app.js
    ========================================================================== */
-(function () {
-  'use strict';
+(function() {
+        'use strict';
 
-  if (window.__stitbdChatbot) return;
-  if (typeof COMPANY_INFO === 'undefined' || typeof READY_SOFTWARE_PRODUCTS === 'undefined') {
-    console.warn('[STITBD Chatbot] data.js must be loaded before chatbot.js');
-    return;
-  }
-  window.__stitbdChatbot = true;
-
-  /* ------------------------------------------------------------------------
-     Config + data handles
-     ------------------------------------------------------------------------ */
-  const CFG = {
-    storageKey: 'stitbd_chat_v1',
-    maxStored: 40,
-    teaserDelay: 7000,
-    teaserLife: 11000,
-  };
-
-  const CO = COMPANY_INFO;
-  const SVC = typeof SERVICES !== 'undefined' ? SERVICES : [];
-  const PRODUCTS = READY_SOFTWARE_PRODUCTS;
-  const DOMAINS = typeof DOMAIN_PRICING !== 'undefined' ? DOMAIN_PRICING : [];
-  const STATS = typeof COMPANY_STATS !== 'undefined' ? COMPANY_STATS : [];
-  const INDS = typeof INDUSTRIES !== 'undefined' ? INDUSTRIES : [];
-  const TECH = typeof TECH_STACK !== 'undefined' ? TECH_STACK : [];
-
-  /* Product id -> dedicated page (all exist in your project) */
-  const PRODUCT_PAGE = {
-    hrms: 'hr-and-payroll-management-software.html',
-    courier: 'courier-management-system.html',
-    pos: 'inventory-pos-software.html',
-    edu: 'education-management-system.html',
-    website: 'dynamic-website-development.html',
-    'restaurant-pos': 'restaurant-point-of-sale-system.html',
-    ecommerce: 'e-commerce-solution.html',
-    crm: 'customer-relationship-management.html',
-    'real-estate': 'real-estate-management-system.html',
-    'agro-erp': 'agro-business-erp.html',
-    'accounts-erp': 'accounting-software.html',
-    'garments-erp': 'garment-management-system.html',
-    hospital: 'hospital-management.html',
-    'rental-erp': 'rental-management-erp.html',
-    'rice-mill': 'auto-rice-mill-management.html',
-    'furniture-mfg': 'furniture-manufacturing-management.html',
-    'dairy-farm': 'dairy-farm-management.html',
-    'isp-dish': 'isp-and-dish-billing-software.html',
-    'digital-up-sheba': 'digital-up-word-sheba.html',
-    'launch-ticket': 'launch-ticket-management-system.html',
-    'medicine-delivery': 'medicine-delivery-system.html',
-    'cheque-printing': 'cheque-printing-software.html',
-    'hardware-shop': 'hardware-shop-management-software.html',
-    lms: 'learning-management-system.html',
-  };
-
-  /* Extra words people use for each product / service (EN, Banglish, বাংলা) */
-  const PRODUCT_ALIAS = {
-    hrms: ['hr', 'hrm', 'payroll', 'salary', 'employee', 'attendance', 'বেতন', 'এইচআর', 'কর্মচারী'],
-    courier: ['courier', 'parcel', 'logistics', 'delivery rider', 'কুরিয়ার', 'পার্সেল'],
-    pos: ['pos', 'point of sale', 'inventory', 'barcode', 'super shop', 'retail', 'shop software', 'পিওএস', 'ইনভেন্টরি', 'দোকান'],
-    edu: ['education', 'school', 'college', 'university', 'student', 'coaching', 'madrasa', 'স্কুল', 'কলেজ', 'শিক্ষা', 'মাদ্রাসা'],
-    website: ['dynamic website', 'company website', 'ওয়েবসাইট'],
-    'restaurant-pos': ['restaurant', 'cafe', 'food', 'kitchen', 'bakery', 'রেস্টুরেন্ট', 'রেস্তোরাঁ'],
-    ecommerce: ['ecommerce', 'e commerce', 'online store', 'online shop', 'online shopping', 'ই কমার্স', 'ইকমার্স'],
-    crm: ['crm', 'lead', 'leads', 'customer relationship', 'sales pipeline'],
-    'real-estate': ['real estate', 'property', 'flat', 'apartment', 'builder', 'রিয়েল এস্টেট', 'প্রপার্টি'],
-    'agro-erp': ['agro', 'agriculture', 'farm', 'কৃষি', 'এগ্রো'],
-    'accounts-erp': ['accounting', 'accounts', 'bookkeeping', 'ledger', 'tally', 'হিসাব', 'একাউন্টস', 'অ্যাকাউন্টিং'],
-    'garments-erp': ['garment', 'garments', 'rmg', 'apparel', 'textile', 'factory', 'গার্মেন্টস', 'পোশাক'],
-    hospital: ['hospital', 'clinic', 'diagnostic', 'patient', 'doctor', 'হাসপাতাল', 'ক্লিনিক'],
-    'rental-erp': ['rental', 'rent', 'lease', 'ভাড়া'],
-    'rice-mill': ['rice mill', 'rice', 'paddy', 'চালকল', 'ধান'],
-    'furniture-mfg': ['furniture', 'ফার্নিচার'],
-    'dairy-farm': ['dairy', 'milk', 'livestock', 'cattle', 'ডেইরি', 'দুধ', 'গরু'],
-    'isp-dish': ['isp', 'dish', 'broadband', 'internet billing', 'cable', 'subscriber', 'আইএসপি', 'ডিশ'],
-    'digital-up-sheba': ['union parishad', 'up sheba', 'ward', 'digital up', 'citizen service', 'certificate', 'ইউনিয়ন', 'ইউপি'],
-    'launch-ticket': ['launch', 'ferry', 'ticket', 'লঞ্চ', 'টিকিট'],
-    'medicine-delivery': ['medicine', 'pharmacy', 'prescription', 'ঔষধ', 'ফার্মেসি'],
-    'cheque-printing': ['cheque', 'check printing', 'চেক'],
-    'hardware-shop': ['hardware', 'building material', 'sanitary', 'হার্ডওয়্যার'],
-    lms: ['lms', 'learning management', 'online course', 'e learning', 'elearning', 'online class'],
-  };
-
-  const SERVICE_ALIAS = {
-    'software-dev': ['custom software', 'software development', 'erp development', 'develop software', 'build software', 'software company', 'কাস্টম সফটওয়্যার'],
-    'web-dev': ['website', 'web design', 'web development', 'web app', 'web application', 'ওয়েব ডিজাইন', 'ওয়েবসাইট'],
-    'app-dev': ['mobile app', 'android', 'ios', 'app development', 'flutter', 'react native', 'অ্যাপ', 'মোবাইল অ্যাপ'],
-    'domain-hosting': ['hosting', 'domain', 'server', 'cpanel', 'vps', 'ssl', 'হোস্টিং', 'ডোমেইন'],
-    'cctv-solutions': ['cctv', 'camera', 'surveillance', 'security camera', 'সিসিটিভি', 'ক্যামেরা'],
-    'access-control': ['access control', 'biometric', 'fingerprint', 'attendance device', 'door lock', 'rfid', 'বায়োমেট্রিক'],
-  };
-
-  const NAME_STOP = new Set(['management', 'system', 'software', 'solution', 'solutions', 'service', 'services', 'and', 'for', 'the', 'point', 'sale', 'development', 'digital']);
-
-  /* ------------------------------------------------------------------------
-     Small utilities
-     ------------------------------------------------------------------------ */
-  const BN_RE = /[\u0980-\u09FF]/;
-  const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
-
-  const E = (s) =>
-    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  function norm(s) {
-    return String(s || '')
-      .normalize('NFC')
-      .replace(/[০-৯]/g, (d) => BN_DIGITS.indexOf(d))
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-  }
-
-  function lev(a, b) {
-    if (a === b) return 0;
-    if (Math.abs(a.length - b.length) > 2) return 3;
-    const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-    for (let i = 1; i <= a.length; i++) {
-      let diag = prev[0];
-      prev[0] = i;
-      for (let j = 1; j <= b.length; j++) {
-        const tmp = prev[j];
-        prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
-        diag = tmp;
-      }
-    }
-    return prev[b.length];
-  }
-
-  function safeUrl(u) {
-    return /^(https?:\/\/|tel:|mailto:|[A-Za-z0-9_\-./#?=&%]+$)/i.test(u) && !/^javascript:/i.test(u);
-  }
-
-  /* Tiny markdown: **bold**, [label](url), "- " lists, blank line = paragraph */
-  function md(text) {
-    let h = E(text);
-    h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) =>
-      safeUrl(url)
-        ? `<a href="${url}"${/^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`
-        : label
-    );
-    h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    return h
-      .split(/\n{2,}/)
-      .map((block) => {
-        const lines = block.split('\n');
-        if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
-          return '<ul>' + lines.map((l) => '<li>' + l.replace(/^\s*[-•]\s+/, '') + '</li>').join('') + '</ul>';
+        if (window.__stitbdChatbot) return;
+        if (typeof COMPANY_INFO === 'undefined' || typeof READY_SOFTWARE_PRODUCTS === 'undefined') {
+            console.warn('[STITBD Chatbot] data.js must be loaded before chatbot.js');
+            return;
         }
-        return '<p>' + lines.join('<br>') + '</p>';
-      })
-      .join('');
-  }
+        window.__stitbdChatbot = true;
 
-  const stripHtml = (html) => {
-    const d = document.createElement('div');
-    d.innerHTML = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div)>/gi, '\n');
-    return (d.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
-  };
+        /* ------------------------------------------------------------------------
+           Config + data handles
+           ------------------------------------------------------------------------ */
+        const CFG = {
+            storageKey: 'stitbd_chat_v1',
+            maxStored: 40,
+            teaserDelay: 7000,
+            teaserLife: 11000,
+        };
 
-  const plainToHtml = (t) => E(t).replace(/\n/g, '<br>');
-  const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1).trim() + '…' : s);
-  const clock = (ts) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-  const isMobile = () => window.matchMedia('(max-width: 575.98px)').matches;
+        const CO = COMPANY_INFO;
+        const SVC = typeof SERVICES !== 'undefined' ? SERVICES : [];
+        const PRODUCTS = READY_SOFTWARE_PRODUCTS;
+        const DOMAINS = typeof DOMAIN_PRICING !== 'undefined' ? DOMAIN_PRICING : [];
+        const STATS = typeof COMPANY_STATS !== 'undefined' ? COMPANY_STATS : [];
+        const INDS = typeof INDUSTRIES !== 'undefined' ? INDUSTRIES : [];
+        const TECH = typeof TECH_STACK !== 'undefined' ? TECH_STACK : [];
 
-  const digitsOf = (s) => String(s || '').replace(/[^\d+]/g, '');
-  const waUrl = (msg) => {
-    const d = String(CO.whatsapp || '').replace(/[^0-9]/g, '');
-    return `https://wa.me/${d}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
+        /* Product id -> dedicated page (all exist in your project) */
+        const PRODUCT_PAGE = {
+            hrms: 'hr-and-payroll-management-software.html',
+            courier: 'courier-management-system.html',
+            pos: 'inventory-pos-software.html',
+            edu: 'education-management-system.html',
+            website: 'dynamic-website-development.html',
+            'restaurant-pos': 'restaurant-point-of-sale-system.html',
+            ecommerce: 'e-commerce-solution.html',
+            crm: 'customer-relationship-management.html',
+            'real-estate': 'real-estate-management-system.html',
+            'agro-erp': 'agro-business-erp.html',
+            'accounts-erp': 'accounting-software.html',
+            'garments-erp': 'garment-management-system.html',
+            hospital: 'hospital-management.html',
+            'rental-erp': 'rental-management-erp.html',
+            'rice-mill': 'auto-rice-mill-management.html',
+            'furniture-mfg': 'furniture-manufacturing-management.html',
+            'dairy-farm': 'dairy-farm-management.html',
+            'isp-dish': 'isp-and-dish-billing-software.html',
+            'digital-up-sheba': 'digital-up-word-sheba.html',
+            'launch-ticket': 'launch-ticket-management-system.html',
+            'medicine-delivery': 'medicine-delivery-system.html',
+            'cheque-printing': 'cheque-printing-software.html',
+            'hardware-shop': 'hardware-shop-management-software.html',
+            lms: 'learning-management-system.html',
+        };
+
+        /* Extra words people use for each product / service (EN, Banglish, বাংলা) */
+        const PRODUCT_ALIAS = {
+            hrms: ['hr', 'hrm', 'payroll', 'salary', 'employee', 'attendance', 'বেতন', 'এইচআর', 'কর্মচারী'],
+            courier: ['courier', 'parcel', 'logistics', 'delivery rider', 'কুরিয়ার', 'পার্সেল'],
+            pos: ['pos', 'point of sale', 'inventory', 'barcode', 'super shop', 'retail', 'shop software', 'পিওএস', 'ইনভেন্টরি', 'দোকান'],
+            edu: ['education', 'school', 'college', 'university', 'student', 'coaching', 'madrasa', 'স্কুল', 'কলেজ', 'শিক্ষা', 'মাদ্রাসা'],
+            website: ['dynamic website', 'company website', 'ওয়েবসাইট'],
+            'restaurant-pos': ['restaurant', 'cafe', 'food', 'kitchen', 'bakery', 'রেস্টুরেন্ট', 'রেস্তোরাঁ'],
+            ecommerce: ['ecommerce', 'e commerce', 'online store', 'online shop', 'online shopping', 'ই কমার্স', 'ইকমার্স'],
+            crm: ['crm', 'lead', 'leads', 'customer relationship', 'sales pipeline'],
+            'real-estate': ['real estate', 'property', 'flat', 'apartment', 'builder', 'রিয়েল এস্টেট', 'প্রপার্টি'],
+            'agro-erp': ['agro', 'agriculture', 'farm', 'কৃষি', 'এগ্রো'],
+            'accounts-erp': ['accounting', 'accounts', 'bookkeeping', 'ledger', 'tally', 'হিসাব', 'একাউন্টস', 'অ্যাকাউন্টিং'],
+            'garments-erp': ['garment', 'garments', 'rmg', 'apparel', 'textile', 'factory', 'গার্মেন্টস', 'পোশাক'],
+            hospital: ['hospital', 'clinic', 'diagnostic', 'patient', 'doctor', 'হাসপাতাল', 'ক্লিনিক'],
+            'rental-erp': ['rental', 'rent', 'lease', 'ভাড়া'],
+            'rice-mill': ['rice mill', 'rice', 'paddy', 'চালকল', 'ধান'],
+            'furniture-mfg': ['furniture', 'ফার্নিচার'],
+            'dairy-farm': ['dairy', 'milk', 'livestock', 'cattle', 'ডেইরি', 'দুধ', 'গরু'],
+            'isp-dish': ['isp', 'dish', 'broadband', 'internet billing', 'cable', 'subscriber', 'আইএসপি', 'ডিশ'],
+            'digital-up-sheba': ['union parishad', 'up sheba', 'ward', 'digital up', 'citizen service', 'certificate', 'ইউনিয়ন', 'ইউপি'],
+            'launch-ticket': ['launch', 'ferry', 'ticket', 'লঞ্চ', 'টিকিট'],
+            'medicine-delivery': ['medicine', 'pharmacy', 'prescription', 'ঔষধ', 'ফার্মেসি'],
+            'cheque-printing': ['cheque', 'check printing', 'চেক'],
+            'hardware-shop': ['hardware', 'building material', 'sanitary', 'হার্ডওয়্যার'],
+            lms: ['lms', 'learning management', 'online course', 'e learning', 'elearning', 'online class'],
+        };
+
+        const SERVICE_ALIAS = {
+            'software-dev': ['custom software', 'software development', 'erp development', 'develop software', 'build software', 'software company', 'কাস্টম সফটওয়্যার'],
+            'web-dev': ['website', 'web design', 'web development', 'web app', 'web application', 'ওয়েব ডিজাইন', 'ওয়েবসাইট'],
+            'app-dev': ['mobile app', 'android', 'ios', 'app development', 'flutter', 'react native', 'অ্যাপ', 'মোবাইল অ্যাপ'],
+            'domain-hosting': ['hosting', 'domain', 'server', 'cpanel', 'vps', 'ssl', 'হোস্টিং', 'ডোমেইন'],
+            'cctv-solutions': ['cctv', 'camera', 'surveillance', 'security camera', 'সিসিটিভি', 'ক্যামেরা'],
+            'access-control': ['access control', 'biometric', 'fingerprint', 'attendance device', 'door lock', 'rfid', 'বায়োমেট্রিক'],
+        };
+
+        const NAME_STOP = new Set(['management', 'system', 'software', 'solution', 'solutions', 'service', 'services', 'and', 'for', 'the', 'point', 'sale', 'development', 'digital']);
+
+        /* ------------------------------------------------------------------------
+           Small utilities
+           ------------------------------------------------------------------------ */
+        const BN_RE = /[\u0980-\u09FF]/;
+        const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+
+        const E = (s) =>
+            String(s ? ? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+        function norm(s) {
+            return String(s || '')
+                .normalize('NFC')
+                .replace(/[০-৯]/g, (d) => BN_DIGITS.indexOf(d))
+                .toLowerCase()
+                .replace(/[^\p{L}\p{N}\p{M}\s]/gu, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function lev(a, b) {
+            if (a === b) return 0;
+            if (Math.abs(a.length - b.length) > 2) return 3;
+            const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+            for (let i = 1; i <= a.length; i++) {
+                let diag = prev[0];
+                prev[0] = i;
+                for (let j = 1; j <= b.length; j++) {
+                    const tmp = prev[j];
+                    prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+                    diag = tmp;
+                }
+            }
+            return prev[b.length];
+        }
+
+        function safeUrl(u) {
+            return /^(https?:\/\/|tel:|mailto:|[A-Za-z0-9_\-./#?=&%]+$)/i.test(u) && !/^javascript:/i.test(u);
+        }
+
+        /* Tiny markdown: **bold**, [label](url), "- " lists, blank line = paragraph */
+        function md(text) {
+            let h = E(text);
+            h = h.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) =>
+                safeUrl(url) ?
+                `<a href="${url}"${/^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>` :
+                label
+            );
+            h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            return h
+                .split(/\n{2,}/)
+                .map((block) => {
+                    const lines = block.split('\n');
+                    if (lines.every((l) => /^\s*[-•]\s+/.test(l))) {
+                        return '<ul>' + lines.map((l) => '<li>' + l.replace(/^\s*[-•]\s+/, '') + '</li>').join('') + '</ul>';
+                    }
+                    return '<p>' + lines.join('<br>') + '</p>';
+                })
+                .join('');
+        }
+
+        const stripHtml = (html) => {
+            const d = document.createElement('div');
+            d.innerHTML = html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div)>/gi, '\n');
+            return (d.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+        };
+
+        const plainToHtml = (t) => E(t).replace(/\n/g, '<br>');
+        const truncate = (s, n) => (s.length > n ? s.slice(0, n - 1).trim() + '…' : s);
+        const clock = (ts) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const isMobile = () => window.matchMedia('(max-width: 575.98px)').matches;
+
+        const digitsOf = (s) => String(s || '').replace(/[^\d+]/g, '');
+        const waUrl = (msg) => {
+                const d = String(CO.whatsapp || '').replace(/[^0-9]/g, '');
+                return `https://wa.me/${d}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
   };
   const telUrl = (n) => 'tel:' + digitsOf(n);
   const stat = (id, fallback) => (STATS.find((s) => s.id === id) || {}).value || fallback;
@@ -366,8 +366,8 @@
       const years = CO.yearsOfExcellence || new Date().getFullYear() - (CO.sinceYear || 2014);
       return R(
         T(
-          `**${CO.fullName || CO.name}** (${CO.name}) has been building software and IT solutions since **${CO.sinceYear}** — over ${years} years of experience.\n\n- **${stat('projects', '1200+')}** projects completed\n- **${stat('clients', '1000+')}** satisfied clients\n- **${stat('employees', '36+')}** expert team members\n- **24/7** technical support`,
-          `**${CO.fullName || CO.name}** (${CO.name}) **${CO.sinceYear}** সাল থেকে সফটওয়্যার ও আইটি সলিউশন তৈরি করছে — ${years} বছরেরও বেশি অভিজ্ঞতা।\n\n- **${stat('projects', '1200+')}** প্রজেক্ট সম্পন্ন\n- **${stat('clients', '1000+')}** সন্তুষ্ট ক্লায়েন্ট\n- **${stat('employees', '36+')}** দক্ষ টিম মেম্বার\n- **২৪/৭** টেকনিক্যাল সাপোর্ট`
+          `**${CO.fullName || CO.name}** (${CO.name}) has been building software and IT solutions since **${CO.sinceYear}** — over ${years} years of experience.\n\n- **${stat('projects', '1200+')}** projects completed\n- **${stat('clients', '1000+')}** satisfied clients\n- **${stat('employees', '24+')}** expert team members\n- **24/7** technical support`,
+          `**${CO.fullName || CO.name}** (${CO.name}) **${CO.sinceYear}** সাল থেকে সফটওয়্যার ও আইটি সলিউশন তৈরি করছে — ${years} বছরেরও বেশি অভিজ্ঞতা।\n\n- **${stat('projects', '1200+')}** প্রজেক্ট সম্পন্ন\n- **${stat('clients', '1000+')}** সন্তুষ্ট ক্লায়েন্ট\n- **${stat('employees', '24+')}** দক্ষ টিম মেম্বার\n- **২৪/৭** টেকনিক্যাল সাপোর্ট`
         ),
         [actions(anchor(T('About us', 'আমাদের সম্পর্কে'), 'about.html', 'stbot-btn--ghost'), btn(T('Get free quote', 'ফ্রি কোটেশন'), 'quote', ''))]
       );
@@ -386,8 +386,8 @@
     team() {
       return R(
         T(
-          `Our team of **${stat('employees', '36+')}** engineers, designers and support specialists is based in Dhaka.\n\nInterested in joining us? Send your CV to **${CO.email}**.`,
-          `আমাদের **${stat('employees', '36+')}** জন ইঞ্জিনিয়ার, ডিজাইনার ও সাপোর্ট স্পেশালিস্টের টিম ঢাকায় কাজ করছে।\n\nআমাদের সাথে যুক্ত হতে চান? আপনার সিভি পাঠান **${CO.email}** ঠিকানায়।`
+          `Our team of **${stat('employees', '24+')}** engineers, designers and support specialists is based in Dhaka.\n\nInterested in joining us? Send your CV to **${CO.email}**.`,
+          `আমাদের **${stat('employees', '24+')}** জন ইঞ্জিনিয়ার, ডিজাইনার ও সাপোর্ট স্পেশালিস্টের টিম ঢাকায় কাজ করছে।\n\nআমাদের সাথে যুক্ত হতে চান? আপনার সিভি পাঠান **${CO.email}** ঠিকানায়।`
         ),
         [actions(anchor(T('Meet the team', 'টিম দেখুন'), 'team.html', 'stbot-btn--ghost'), anchor('<i class="fa-solid fa-envelope"></i> ' + T('Send CV', 'সিভি পাঠান'), 'mailto:' + CO.email))]
       );

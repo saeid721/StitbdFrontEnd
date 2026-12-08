@@ -4,10 +4,14 @@
    ========================================================================== */
 
 .page-hero {
+    --hero-min-h: 430px;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: var(--hero-min-h);
     color: #ffffff;
-    padding: 3.5rem 0 3rem;
+    padding: calc(var(--navbar-height, 80px) + 1.5rem) 0 2.25rem;
     background: linear-gradient(135deg, #0a2540 0%, #0f52ba 55%, #1e3a8a 100%);
 }
 
@@ -50,11 +54,24 @@
 .page-hero .container {
     position: relative;
     z-index: 2;
+    width: 100%;
+}
+
+
+/* Icon + badge always sit side by side on one row (works with or without .page-hero-top) */
+
+.page-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
 }
 
 .page-hero-badge {
     display: inline-flex;
     align-items: center;
+    vertical-align: middle;
     gap: .4rem;
     background: rgba(255, 255, 255, .12);
     border: 1px solid rgba(255, 255, 255, .25);
@@ -65,28 +82,34 @@
     font-weight: 700;
     font-size: .78rem;
     letter-spacing: .02em;
-    margin-bottom: 1rem;
+    margin: 0;
 }
 
 .page-hero-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    display: flex;
+    display: inline-flex;
+    vertical-align: middle;
+    width: 40px;
+    height: 40px;
+    margin: 0 .6rem 0 0;
+    border-radius: 12px;
     align-items: center;
     justify-content: center;
     background: rgba(255, 255, 255, .14);
     border: 1px solid rgba(255, 255, 255, .25);
-    font-size: 1.6rem;
+    font-size: 1.05rem;
     color: var(--hero-accent, #f59e0b);
-    margin-bottom: 1rem;
+}
+
+.page-hero-top .page-hero-icon {
+    margin: 0;
 }
 
 .page-hero h1 {
-    font-size: clamp(1.6rem, 4.4vw, 2.9rem);
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3.6vw, 2.4rem);
     line-height: 1.2;
     font-weight: 800;
-    margin-bottom: .9rem;
+    margin: 1rem 0 .7rem;
 }
 
 .page-hero h1 .accent {
@@ -94,16 +117,17 @@
 }
 
 .page-hero .lead {
-    font-size: clamp(.92rem, 1.4vw, 1.15rem);
+    font-size: clamp(.88rem, 1.3vw, 1rem);
+    line-height: 1.6;
     opacity: .92;
-    max-width: 44rem;
-    margin-bottom: 1.5rem;
+    max-width: 46rem;
+    margin-bottom: 1.1rem;
 }
 
 .page-hero-chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: .6rem;
+    gap: .5rem;
 }
 
 .page-hero-chip {
@@ -112,9 +136,9 @@
     gap: .4rem;
     background: rgba(255, 255, 255, .10);
     border: 1px solid rgba(255, 255, 255, .2);
-    padding: .45rem .9rem;
+    padding: .35rem .85rem;
     border-radius: 30px;
-    font-size: .8rem;
+    font-size: .78rem;
     font-weight: 600;
 }
 
@@ -123,7 +147,9 @@
     font-weight: 800;
 }
 
+
 /* ---- Per-page accent variants (this is what makes each page unique) ---- */
+
 .page-hero--about {
     --hero-accent: #f59e0b;
     --hero-accent-2: #3b82f6;
@@ -149,78 +175,88 @@
     --hero-accent-2: #009fe3;
 }
 
-/* ---- Responsive — tablet ---- */
+
+/* ---- New page accents ---- */
+
+.page-hero--careers {
+    --hero-accent: #fbbf24;
+    --hero-accent-2: #3b82f6;
+}
+
+.page-hero--blog {
+    --hero-accent: #f6b832;
+    --hero-accent-2: #0879b9;
+}
+
+
+/* ---- Same hero height on every page (change only these 4 numbers to resize all pages) ---- */
+
 @media (max-width: 991.98px) {
-    .page-hero-icon {
-        width: 54px;
-        height: 54px;
-        font-size: 1.4rem;
+    .page-hero {
+        --hero-min-h: 410px;
     }
 }
 
-/* ---- Responsive — mobile ---- */
 @media (max-width: 767.98px) {
     .page-hero {
-        padding: 2.25rem 0 1.9rem;
+        --hero-min-h: 410px;
+        padding: calc(var(--navbar-height, 64px) + 1rem) 0 1.5rem;
         text-align: center;
     }
-
-    .page-hero-icon {
-        margin-left: auto;
-        margin-right: auto;
-        width: 50px;
-        height: 50px;
-        font-size: 1.3rem;
+    .page-hero-top {
+        gap: .5rem;
     }
-
+    .page-hero-icon {
+        width: 34px;
+        height: 34px;
+        font-size: .92rem;
+        border-radius: 10px;
+        margin-right: .4rem;
+    }
     .page-hero-badge {
         font-size: .68rem;
         padding: .32rem .8rem;
     }
-
+    .page-hero h1 {
+        margin: .85rem 0 .55rem;
+    }
     .page-hero .lead {
+        font-size: .84rem;
         margin-left: auto;
         margin-right: auto;
+        margin-bottom: .9rem;
     }
-
     .page-hero-chip-row {
         justify-content: center;
     }
-
     .page-hero-chip {
         font-size: .7rem;
-        padding: .35rem .7rem;
+        padding: .3rem .7rem;
     }
 }
 
-/* ---- Responsive — small mobile ---- */
 @media (max-width: 480px) {
     .page-hero {
-        padding: 1.9rem 0 1.5rem;
+        --hero-min-h: 420px;
     }
-
     .page-hero h1 {
-        font-size: clamp(1.25rem, 6vw, 1.6rem);
+        font-size: clamp(1.3rem, 6vw, 1.55rem);
     }
-
     .page-hero .lead {
         font-size: .8rem;
     }
-
     .page-hero-chip {
-        font-size: .64rem;
-        padding: .3rem .6rem;
+        font-size: .66rem;
+        padding: .28rem .6rem;
     }
 }
 
 
-
-
 /* ---- Contact page: extends page-hero with the interactive quick-contact card ---- */
+
 .page-hero--contact {
     --hero-accent: #ffd700;
     --hero-accent-2: #22c55e;
-    padding: 3.5rem 0 3.5rem;
 }
 
 .page-hero-contact-card {
@@ -294,15 +330,10 @@
 }
 
 @media (max-width: 767.98px) {
-    .page-hero--contact {
-        padding: 2.25rem 0 2.25rem;
-    }
-
     .page-hero-contact-card {
         padding: 1.1rem;
         margin-top: 1.5rem;
     }
-
     .page-hero-floating-tag {
         font-size: .68rem;
         padding: .4rem .75rem;
@@ -311,6 +342,7 @@
 
 
 /* ---- Design-Build-Sustain page ---- */
+
 .page-hero--dbs {
     --hero-accent: #22c55e;
     --hero-accent-2: #0f52ba;
@@ -343,7 +375,6 @@
         margin-top: 1.25rem;
         border-radius: 14px;
     }
-
     .page-hero-cta-row {
         justify-content: center;
     }

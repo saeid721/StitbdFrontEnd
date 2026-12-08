@@ -153,7 +153,7 @@ const HERO_SLIDES = [
   { image: 'asset/slider/02.jpg', prefix: 'Engineering ', highlight: 'Enterprise ERP & POS', suffix: ' for Bangladesh' },
   { image: 'asset/slider/03.jpg', prefix: 'Building ', highlight: 'High-Speed Websites', suffix: ' That Convert' },
   { image: 'asset/slider/04.jpg', prefix: 'Delivering ', highlight: 'Android & iOS Apps', suffix: ' People Love to Use' },
-  { image: 'asset/slider/05.jpg', prefix: '36+ Engineers, ', highlight: '1,200+ Projects', suffix: ' Systems' },
+  { image: 'asset/slider/05.jpg', prefix: '24+ Engineers, ', highlight: '1,200+ Projects', suffix: ' Systems' },
   { image: 'asset/slider/06.jpg', prefix: 'Your ', highlight: '24/7 Technology Partner', suffix: ' Since 2014' },
   { image: 'asset/slider/07.jpg', prefix: 'Trusted ', highlight: 'BTTB Domain & Cloud Hosting', suffix: ' Delivered On Time' },
   { image: 'asset/slider/08.jpg', prefix: 'Automating Workflows with ', highlight: 'Custom Software', suffix: ' Built for You' },
@@ -444,6 +444,7 @@ const QuoteModal = {
 
   init() {
     this.el = document.getElementById('quoteModal');
+    if (!this.el) return; // pages without the quote modal markup
     this.formSection = document.getElementById('quoteFormSection');
     this.successSection = document.getElementById('quoteSuccessSection');
     this.serviceTypeSelect = document.getElementById('quoteServiceType');
@@ -1188,7 +1189,7 @@ function renderBlogs() {
   grid.innerHTML = BLOG_POSTS.map(
     (post, idx) => `
     <div class="col-12 col-sm-6 col-lg-4" data-aos="fade-up" data-aos-delay="${idx * 80}">
-      <a href="blog-details.html?id=${encodeURIComponent(post.id)}" class="blog-card-link text-decoration-none d-block h-100">
+      <a href="blogs-details.html?post=${idx + 1}" class="blog-card-link text-decoration-none d-block h-100">
         <div class="card card-modern card-hover-lift h-100 border overflow-hidden p-0 d-flex flex-column">
           <div class="blog-card-img-wrap position-relative">
             <img src="${esc(post.image)}" alt="${esc(post.title)}" class="blog-card-img" loading="lazy">
@@ -1591,33 +1592,45 @@ window.addEventListener('load', () => {
    Boot
    -------------------------------------------------------------------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  fillCompanyInfo();
-  initNavbarScroll();
-  syncNavbarHeightVar();
+  // Run every init safely: one missing section must never stop the others (or the fade-in animation)
+  const run = (fn) => {
+    try {
+      fn();
+    } catch (err) {
+      console.warn('[STITBD] init skipped:', err);
+    }
+  };
+
+  run(fillCompanyInfo);
+  run(initNavbarScroll);
+  run(syncNavbarHeightVar);
   window.addEventListener('resize', syncNavbarHeightVar);
-  HeroSlider.init();
-  renderProductsNavMenu();
-  initDesktopDropdownHover();
-  QuoteModal.init();
-  ProductDetailModal.init();
-  ServiceDetailModal.init();
-  initContactForm();
-  initNewsletterForm();
-  initDomainSearch();
-  renderServices();
-  ReadySoftwareGallery.init();
-  renderHomeReadySoftware();
-  TechStackSection.init();
-  renderStats();
-  renderIndustries();
-  renderBlogs();
-  renderTeam();
-  renderTeamGroups();
-  renderCultureGallery();
-  renderClientsAndTestimonials();
-  initPremiumAnimations();
+  run(() => HeroSlider.init());
+  run(renderProductsNavMenu);
+  run(initDesktopDropdownHover);
+  run(() => QuoteModal.init());
+  run(() => ProductDetailModal.init());
+  run(() => ServiceDetailModal.init());
+  run(initContactForm);
+  run(initNewsletterForm);
+  run(initDomainSearch);
+  run(renderServices);
+  run(() => ReadySoftwareGallery.init());
+  run(renderHomeReadySoftware);
+  run(() => TechStackSection.init());
+  run(renderStats);
+  run(renderIndustries);
+  run(renderBlogs);
+  run(renderTeam);
+  run(renderTeamGroups);
+  run(renderCultureGallery);
+  run(renderClientsAndTestimonials);
+  run(initPremiumAnimations);
 
   if (window.AOS) {
     window.AOS.init({ duration: 800, once: true, easing: 'ease-out-cubic' });
+  } else {
+    // AOS CDN failed to load: never leave content hidden
+    document.querySelectorAll('[data-aos]').forEach((el) => el.classList.add('aos-animate'));
   }
 });

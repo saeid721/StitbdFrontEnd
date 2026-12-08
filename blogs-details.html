@@ -18,6 +18,7 @@
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/page-hero.css">
     <link rel="stylesheet" href="css/chatbot.css">
     <link rel="stylesheet" href="css/blogs.css">
 </head>
@@ -181,12 +182,22 @@
     </div>
 
     <main class="flex-grow-1" id="main-content">
-        <section class="blog-detail-hero">
-            <div class="container"><a href="blogs.html" class="blog-back"><i class="fa-solid fa-arrow-left"></i> Back to all articles</a>
-                <div class="blog-detail-kicker" id="postCategory">STITBD INSIGHTS</div>
-                <h1 id="postTitle">Choosing the Right ERP Software for Your Business</h1>
-                <p id="postIntro">A practical guide to evaluating ERP modules, workflows, integrations and long-term business value.</p>
-                <div class="blog-detail-meta"><span><i class="fa-regular fa-calendar"></i> STITBD Editorial Team</span><span><i class="fa-regular fa-clock"></i> 5 min read</span></div>
+        <section class="page-hero page-hero--blog">
+            <div class="page-hero-pattern"></div>
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-9 mx-auto text-center text-lg-start" data-aos="fade-up">
+                        <div class="page-hero-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                        <span class="page-hero-badge"><i class="fa-solid fa-lightbulb"></i> STITBD Knowledge Hub</span>
+                        <h1>Insights for a <span class="accent">Smarter Digital Future</span></h1>
+                        <p class="lead">Ideas, practical guides and technology insights to help your business work smarter, grow faster and stay secure.</p>
+                        <div class="page-hero-chip-row justify-content-center justify-content-lg-start">
+                            <span class="page-hero-chip"><strong>Technology</strong></span>
+                            <span class="page-hero-chip"><strong>Business</strong></span>
+                            <a class="page-hero-chip text-decoration-none text-white" href="#latest-articles"><strong>Explore Articles</strong> <i class="fa-solid fa-arrow-down"></i></a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="container blog-article-layout">
@@ -213,72 +224,6 @@
             </aside>
         </section>
     </main>
-    <script>
-        (function() {
-            const posts = {
-                {
-                    '1': {
-                        title: 'Choosing the Right ERP Software for Your Business',
-                        intro: 'A practical guide to evaluating ERP modules, workflows, integrations and long-term business value.',
-                        category: 'ERP & Business',
-                        image: '01.webp',
-                        body: '<p>A practical guide to evaluating ERP modules, workflows, integrations and long-term business value.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    },
-                    '2': {
-                        title: 'How POS Software Improves Retail Operations',
-                        intro: 'Explore how modern POS tools simplify billing, inventory, reporting and customer service.',
-                        category: 'POS & Retail',
-                        image: '02.webp',
-                        body: '<p>Explore how modern POS tools simplify billing, inventory, reporting and customer service.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    },
-                    '3': {
-                        title: 'Why Every Growing Business Needs a Professional Website',
-                        intro: 'Learn how a fast, responsive website builds trust and supports sustainable digital growth.',
-                        category: 'Web Development',
-                        image: '03.webp',
-                        body: '<p>Learn how a fast, responsive website builds trust and supports sustainable digital growth.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    },
-                    '4': {
-                        title: 'Mobile App Development: From Idea to Launch',
-                        intro: 'A look at planning, user experience, development, testing and app launch essentials.',
-                        category: 'Mobile Apps',
-                        image: '04.webp',
-                        body: '<p>A look at planning, user experience, development, testing and app launch essentials.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    },
-                    '5': {
-                        title: 'Protecting Your Business with Smart CCTV Solutions',
-                        intro: 'Understand camera types, recording options and the basics of a reliable security setup.',
-                        category: 'CCTV & Security',
-                        image: '05.webp',
-                        body: '<p>Understand camera types, recording options and the basics of a reliable security setup.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    },
-                    '6': {
-                        title: 'Digital Transformation for Small and Medium Businesses',
-                        intro: 'Simple ways to modernise everyday operations with connected digital tools.',
-                        category: 'Digital Transformation',
-                        image: '06.webp',
-                        body: '<p>Simple ways to modernise everyday operations with connected digital tools.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    },
-                    '7': {
-                        title: 'The Role of Data and Reports in Better Decisions',
-                        intro: 'Discover how accurate business data helps teams monitor performance and plan ahead.',
-                        category: 'Business Insights',
-                        image: '07.webp',
-                        body: '<p>Discover how accurate business data helps teams monitor performance and plan ahead.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
-                    }
-                }
-            };
-            const p = new URLSearchParams(location.search).get('post') || '1';
-            const post = posts[p] || posts['1'];
-            document.title = post.title + ' | STITBD Blog';
-            document.getElementById('postTitle').textContent = post.title;
-            document.getElementById('postIntro').textContent = post.intro;
-            document.getElementById('postCategory').textContent = post.category;
-            document.getElementById('postImage').src = 'asset/blog/' + post.image;
-            document.getElementById('postImage').alt = post.title;
-            document.getElementById('postBody').innerHTML = post.body;
-        })();
-    </script>
     <footer class="bg-dark text-white pt-5 pb-4 position-relative border-top border-secondary">
         <div class="container">
             <div class="row g-4 mb-5">
@@ -369,11 +314,196 @@
             </div>
         </div>
     </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ======== COST ESTIMATOR / QUOTE MODAL ====== -->
+    <div class="modal fade bg-dark bg-opacity-50 backdrop-blur" id="quoteModal" tabindex="-1" role="dialog" style="z-index:1060;">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content shadow-lg border-0 rounded-4">
+                <div class="modal-header bg-primary text-white p-4 rounded-top-4 align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-white text-primary rounded-circle p-2 d-flex align-items-center justify-content-center" style="width:48px;height:48px;"><i class="fa-solid fa-calculator fs-4"></i></div>
+                        <div>
+                            <h4 class="modal-title font-heading fw-extrabold text-white mb-0">Project Cost Estimator & Consultation
+                            </h4>
+                            <span class="text-white-50 small">Get an instant estimation and official callback from
+                                STITBD technical team</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-close-quote-modal aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <div id="quoteFormSection">
+                        <form id="quoteForm">
+                            <div class="row g-3 mb-4">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label fw-bold text-dark small">1. Select Requirement Type</label>
+                                    <select id="quoteServiceType" class="form-select form-select-lg fs-6 focus-ring-none">
+                                        <option value="Ready Software Purchase">Ready Software Purchase (20+ List)
+                                        </option>
+                                        <option value="Custom Software Development" selected>Custom Software Development
+                                        </option>
+                                        <option value="Website Design & Development">Website Design & E-Commerce
+                                        </option>
+                                        <option value="Android & iOS App Development">Android & iOS App Development
+                                        </option>
+                                        <option value="Domain & Cloud Hosting">Domain Registration & Hosting</option>
+                                        <option value="CCTV & Security System">CCTV & Biometric Access Setup</option>
+                                        <option value="Digital Marketing & SEO">Digital Marketing & SEO</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6 d-none" id="quoteProductField">
+                                    <label class="form-label fw-bold text-dark small">Select Ready Software
+                                        Product</label>
+                                    <select id="quoteProduct" class="form-select form-select-lg fs-6 focus-ring-none"></select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark small">2. Business Scale</label>
+                                    <select id="quoteScale" class="form-select form-select-lg fs-6 focus-ring-none">
+                                        <option value="Startup / Single Counter">Startup / Single Counter</option>
+                                        <option value="Small / Medium Enterprise" selected>Small / Medium Enterprise
+                                            (1-5 Branches)</option>
+                                        <option value="Large Corporation">Large Corporation / Multi-Branch Factory
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-dark small">3. Target Timeline</label>
+                                    <select id="quoteTimeline" class="form-select form-select-lg fs-6 focus-ring-none">
+                                        <option value="Urgent (1-2 Weeks)">Urgent (1-2 Weeks)</option>
+                                        <option value="Standard (2-4 Weeks)" selected>Standard (2-4 Weeks)</option>
+                                        <option value="Flexible Scope">Flexible Scope / Long Term</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="quoteDynamicFields" class="row g-3 mb-4"></div>
+
+                            <hr class="my-4">
+                            <h6 class="fw-bold text-dark font-heading mb-3">Your Contact Details</h6>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark small">Your Name / Organization
+                                        *</label>
+                                    <input type="text" id="quoteName" required placeholder="e.g. Tanvir Ahmed (Green Valley Ltd)" class="form-control form-control-lg fs-6 focus-ring-none">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark small">Phone / Mobile Number
+                                        *</label>
+                                    <input type="tel" id="quotePhone" required placeholder="e.g. 01711000000" class="form-control form-control-lg fs-6 focus-ring-none">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark small">Email Address</label>
+                                    <input type="email" id="quoteEmail" placeholder="e.g. tanvir@company.com" class="form-control form-control-lg fs-6 focus-ring-none">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark small">Special Requirements /
+                                        Notes</label>
+                                    <textarea rows="2" id="quoteNotes" placeholder="Mention any custom modules or specific requirements..." class="form-control focus-ring-none"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-between pt-2">
+                                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-close-quote-modal>Cancel</button>
+                                <button type="submit" class="btn btn-brand-primary btn-lg rounded-pill px-5 fw-bold shadow-sm">Submit
+                                    Quote Request</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="quoteSuccessSection" class="text-center py-5 d-none">
+                        <div class="bg-success text-white rounded-circle p-3 d-inline-flex mb-3"><i class="fa-solid fa-check fs-1"></i></div>
+                        <h4 class="fw-bold font-heading text-dark mb-2">Quote Request Received!</h4>
+                        <p class="text-muted max-w-md mx-auto mb-4">
+                            Thank you, <strong id="quoteSuccessName"></strong>! Our senior engineer will analyze your requirements for <strong id="quoteSuccessServiceType"></strong> and contact you at
+                            <strong id="quoteSuccessPhone"></strong> within 1-2 hours.
+                        </p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" id="quoteSuccessWaBtn" target="_blank" rel="noreferrer" class="btn btn-success rounded-pill px-4 fw-bold d-flex align-items-center gap-2">
+                                <i class="fa-brands fa-whatsapp"></i> Chat Instant on WhatsApp
+                            </a>
+                            <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-close-quote-modal>Close Window</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MOBILE QUICK-ACTION BAR + BACK TO TOP ======= -->
+    <div class="mobile-action-bar d-lg-none" role="region" aria-label="Quick actions">
+        <a href="#" target="_blank" rel="noreferrer" data-wa-link class="mab-btn mab-wa">
+            <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
+        </a>
+        <button type="button" class="mab-btn mab-quote" data-open-quote-modal="">
+      <i class="fa-solid fa-calculator"></i><span>Get Free Quote</span>
+    </button>
+    </div>
+
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+    <script>
+        (function() {
+            var btn = document.getElementById('backToTop');
+            if (!btn) return;
+            var ticking = false;
+
+            function update() {
+                btn.classList.toggle('show', window.scrollY > 600);
+                ticking = false;
+            }
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(update);
+                }
+            }, {
+                passive: true
+            });
+            btn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        })();
+    </script>
+
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- AOS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
+    <script>
+        (function() {
+            if (typeof posts === 'undefined') return;
+            var key = new URLSearchParams(location.search).get('post') || '1';
+            var post = posts[key] || posts['1'];
+
+            document.title = post.title + ' | STITBD Blog';
+
+            var img = document.getElementById('postImage');
+            if (img) {
+                img.src = 'asset/blog/' + post.image;
+                img.alt = post.title;
+            }
+
+            var body = document.getElementById('postBody');
+            if (body) {
+                var cta = body.querySelector('.blog-article-cta'); // keep the "Talk to Our Team" box
+                body.innerHTML = post.body;
+                if (cta) body.appendChild(cta);
+            }
+        })();
+    </script>
+    <script src="js/about.js"></script>
     <script src="js/chatbot.js" defer></script>
+
 </body>
 
 </html>

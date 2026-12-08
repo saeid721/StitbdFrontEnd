@@ -675,3 +675,56 @@ const DOMAIN_PRICING = [
     { tld: '.today', priceBdt: '\u09f3450', period: '/year', tag: 'Blog & Magazine', popular: false },
     { tld: '.site', priceBdt: '\u09f3450', period: '/year', tag: 'Startup', popular: false },
 ];
+
+
+const posts = {
+    '1': {
+        title: 'Choosing the Right ERP Software for Your Business',
+        intro: 'A practical guide to evaluating ERP modules, workflows, integrations and long-term business value.',
+        category: 'ERP & Business',
+        image: '01.webp',
+        body: '<p>A practical guide to evaluating ERP modules, workflows, integrations and long-term business value.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    },
+    '2': {
+        title: 'How POS Software Improves Retail Operations',
+        intro: 'Explore how modern POS tools simplify billing, inventory, reporting and customer service.',
+        category: 'POS & Retail',
+        image: '02.webp',
+        body: '<p>Explore how modern POS tools simplify billing, inventory, reporting and customer service.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    },
+    '3': {
+        title: 'Why Every Growing Business Needs a Professional Website',
+        intro: 'Learn how a fast, responsive website builds trust and supports sustainable digital growth.',
+        category: 'Web Development',
+        image: '03.webp',
+        body: '<p>Learn how a fast, responsive website builds trust and supports sustainable digital growth.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    },
+    '4': {
+        title: 'Mobile App Development: From Idea to Launch',
+        intro: 'A look at planning, user experience, development, testing and app launch essentials.',
+        category: 'Mobile Apps',
+        image: '04.webp',
+        body: '<p>A look at planning, user experience, development, testing and app launch essentials.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    },
+    '5': {
+        title: 'Protecting Your Business with Smart CCTV Solutions',
+        intro: 'Understand camera types, recording options and the basics of a reliable security setup.',
+        category: 'CCTV & Security',
+        image: '05.webp',
+        body: '<p>Understand camera types, recording options and the basics of a reliable security setup.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    },
+    '6': {
+        title: 'Digital Transformation for Small and Medium Businesses',
+        intro: 'Simple ways to modernise everyday operations with connected digital tools.',
+        category: 'Digital Transformation',
+        image: '06.webp',
+        body: '<p>Simple ways to modernise everyday operations with connected digital tools.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    },
+    '7': {
+        title: 'The Role of Data and Reports in Better Decisions',
+        intro: 'Discover how accurate business data helps teams monitor performance and plan ahead.',
+        category: 'Business Insights',
+        image: '07.webp',
+        body: '<p>Discover how accurate business data helps teams monitor performance and plan ahead.</p><h2>Understand the requirements</h2><p>Start by identifying the needs of your organisation, the people who will use the solution and the outcomes you want to achieve. Clear goals make technology decisions easier to evaluate.</p><h2>Choose a practical approach</h2><p>Compare the available options based on usability, reliability, security, integration and support. Prioritise capabilities that solve real problems instead of selecting features that your team may never use.</p><h2>Keep improving</h2><p>Review performance regularly, listen to users and refine your processes as your business grows. The best digital solutions evolve with the people and organisations they serve.</p>'
+    }
+};
